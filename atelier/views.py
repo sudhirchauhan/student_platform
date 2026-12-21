@@ -5,7 +5,7 @@ from django.http import HttpResponse, HttpResponseForbidden
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.cache import never_cache
 from .models import Family, Attempt
-from .forms import Upload, Transcript, Marking
+from .forms import Upload, Transcript, Marking, suggestions
 from .lesson import PACKS
 
 
@@ -82,7 +82,10 @@ def home(request, key):
                 family=family,
                 lesson=key,
                 number=number,
-                defaults={"scan": upload.cleaned_data["scan"]},
+                defaults={
+                    "scan": upload.cleaned_data["scan"],
+                    "ocr": upload.cleaned_data["ocr"] or upload.embedded,
+                },
             )
             return redirect(detail, pk=a.pk)
     return render(
@@ -137,7 +140,9 @@ def detail(request, pk):
     form = None
     if parent:
         if not a.transcript:
-            form = Transcript(data, questions=questions)
+            form = Transcript(
+                data, questions=questions, initial=suggestions(a.ocr, questions)
+            )
         else:
             initial = {**current.marks, "feedback": current.feedback} if current else {}
             form = Marking(

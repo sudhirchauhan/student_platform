@@ -30,9 +30,9 @@ python manage.py family
 python manage.py runserver
 ```
 
-Create one guardian and one learner with the interactive family command. Visit http://127.0.0.1:8000/ as the guardian to assign the lesson. Use another browser profile for the learner. Print the two A4 pages, then upload one JPEG or PNG containing all answers. The guardian confirms a literal transcript and checks criteria. The learner can print feedback and submit a new attempt. Changes to marks require a reason.
+Create one guardian and one learner with the interactive family command. Visit http://127.0.0.1:8000/ as the guardian to assign the lesson. Use another browser profile for the learner. Print the two A4 pages, then upload a single-page searchable PDF, JPEG or PNG containing all answers. The guardian confirms a literal transcript and checks criteria. The learner can print feedback and submit a new attempt. Changes to marks require a reason.
 
-Run `python manage.py test` in the same shell. In a new shell activate the environment and set the secret again. Rotating it invalidates sessions. The local SQLite database contains private images and answers. Keep it out of Git. This prototype has no automatic deletion, provider integration, offline sync or production deployment configuration. All transcription and scoring decisions are manual.
+Run `python manage.py test` in the same shell. In a new shell activate the environment and set the secret again. Rotating it invalidates sessions. The local SQLite database contains private images and answers. Keep it out of Git. This prototype has no automatic deletion, provider integration, offline sync or production deployment configuration. Guardians confirm transcripts and make all scoring decisions.
 
 | Start here | What to review |
 |---|---|
@@ -48,3 +48,9 @@ Open `design/01.html` in a browser. Each numbered HTML file is a standalone scre
 Run `python3 tools/catalog.py --check` from the repository root with Python 3.9+ to verify catalogue freshness, asset presence and the lesson task IDs and points. To refresh the catalogue after editing the Word document in its existing format, run `python3 tools/catalog.py` and review the diff.
 
 Keep this repository restricted to project reviewers if scoring keys must remain private. Serve only learner-safe material to students. Keep real scans, recordings, credentials and household data out of Git.
+
+## Testing supplied OCR
+
+Use [the synthetic PDF](atelier/fixtures/answers.pdf) with the German lesson. The app reads a supplied PDF text layer or accepts pasted OCR alongside the scan. Pasted text takes precedence. No OCR service is called. Label each answer on a new line with the worksheet ID followed by a colon. Repeated or missing labels require manual entry. Guardians compare the original extracted text with the rendered page and confirm the answers before grading.
+
+The free Render test service uses temporary SQLite storage because the workspace already uses its free PostgreSQL allowance. Use synthetic data only. The service can lose all work on restart. The separate Blueprint above describes a PostgreSQL deployment.

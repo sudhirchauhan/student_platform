@@ -1,33 +1,84 @@
+import re
 from io import BytesIO
+import pypdfium2 as pdf
 from PIL import Image, ImageOps
 from django import forms
 
 
+def suggestions(text, questions):
+    # Only explicit answer labels are safe to associate with a question.
+    labels = "|".join(map(re.escape, questions))
+    parts = re.split(rf"(?m)^[ \t]*({labels})(?:[.:)]|[ \t]+)[ \t]*", text)
+    pairs = list(zip(parts[1::2], parts[2::2]))
+    return {
+        k: v.strip() for k, v in pairs if parts[1::2].count(k) == 1 and len(v) <= 3000
+    }
+
+
 class Upload(forms.Form):
     number = forms.IntegerField(widget=forms.HiddenInput)
-    scan = forms.ImageField(
-        label="Antwortblatt · JPEG oder PNG, bis 8 MB",
-        widget=forms.FileInput(attrs={"accept": "image/jpeg,image/png"}),
+    scan = forms.FileField(
+        label="Antwortblatt · PDF, JPEG oder PNG bis 8 MB",
+        widget=forms.FileInput(
+            attrs={"accept": "application/pdf,image/jpeg,image/png"}
+        ),
+    )
+    ocr = forms.CharField(
+        required=False,
+        max_length=20000,
+        strip=False,
+        label="OCR-Text (optional)",
+        help_text="Bei PDF wird die Textebene übernommen. Alternativ hier einfügen, je Antwort eine Zeile mit Aufgabennummer, z. B. R2: …",
+        widget=forms.Textarea(attrs={"rows": 3, "spellcheck": "false"}),
     )
 
     def clean_scan(self):
         f = self.cleaned_data["scan"]
-        if (
-            f.size > 8_000_000
-            or f.image.format not in ("JPEG", "PNG")
-            or f.image.width * f.image.height > 20000000
-        ):
-            raise forms.ValidationError(
-                "Bitte JPEG oder PNG bis 8 MB und 20 Megapixel wählen."
-            )
+        self.embedded = ""
+        if f.size > 8000000:
+            raise forms.ValidationError("Maximal 8 MB.")
         try:
-            image = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+            if f.read(5) == b"%PDF-":
+                f.seek(0)
+                with pdf.PdfDocument(f.read()) as doc:
+                    if len(doc) != 1:
+                        raise forms.ValidationError(
+                            "Bitte nur eine Antwortseite einreichen."
+                        )
+                    page = doc[0]
+                    w, h = page.get_size()
+                    if min(w, h) < 1 or max(w, h) > 10000:
+                        raise forms.ValidationError("Ungültiges Seitenformat.")
+                    self.embedded = (
+                        page.get_textpage().get_text_bounded().replace("\x00", "")
+                    )
+                    if len(self.embedded) > 20000:
+                        raise forms.ValidationError("Zu viel Text auf der Seite.")
+                    image = (
+                        page.render(scale=min(3, 3000 / max(w, h)))
+                        .to_pil()
+                        .convert("RGB")
+                    )
+            else:
+                f.seek(0)
+                source = Image.open(f, formats=["JPEG", "PNG"])
+                if source.width * source.height > 20000000:
+                    raise forms.ValidationError("Maximal 20 Megapixel.")
+                image = ImageOps.exif_transpose(source).convert("RGB")
             image.info.clear()
             out = BytesIO()
             image.save(out, "JPEG", quality=92)
             return out.getvalue()
-        except (OSError, ValueError):
-            raise forms.ValidationError("Bild nicht lesbar.")
+        except (
+            OSError,
+            ValueError,
+            RuntimeError,
+            Image.DecompressionBombError,
+            pdf.PdfiumError,
+        ):
+            raise forms.ValidationError(
+                "Datei nicht lesbar. Bitte PDF, JPEG oder PNG wählen."
+            )
 
 
 class Transcript(forms.Form):

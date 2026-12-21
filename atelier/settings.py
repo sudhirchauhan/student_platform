@@ -103,3 +103,10 @@ if os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = 3600
+
+
+def test_banner(request):
+    return {"test_instance": os.environ.get("TEST_INSTANCE") == "1"}
+
+
+TEMPLATES[0]["OPTIONS"]["context_processors"].append("atelier.settings.test_banner")

@@ -101,6 +101,39 @@ class LessonTests(TestCase):
         self.assertContains(self.client.get(url), "2 / 2")
         self.assertFalse(Attempt.objects.get(lesson="rucksack").reviews.exists())
 
+    def test_searchable_pdf(self):
+        from pathlib import Path
+
+        self.client.force_login(self.parent)
+        self.client.post("/", {"lesson": "zug"})
+        self.client.force_login(self.child)
+        with (Path(__file__).parent / "fixtures/answers.pdf").open("rb") as scan:
+            # A second household starts the German assignment independently.
+            self.client.force_login(self.other)
+            self.client.post("/", {"lesson": "rucksack"})
+            self.client.force_login(self.second)
+            url = self.client.post("/lernen/rucksack/", {"number": 1, "scan": scan}).url
+        self.assertNotContains(self.client.get(url), "gewissenhaft")
+        self.client.force_login(self.other)
+        response = self.client.get(url)
+        self.assertEqual(response.context["form"].initial["W2"], "gewissenhaft")
+        self.assertContains(response, "OCR-Original")
+        self.assertFalse(response.context["a"].transcript)
+        self.client.post(
+            url, dict(stage="confirm", confirm="on", R2="Leon", W2="anders", G2="Satz")
+        )
+        a = response.context["a"]
+        a.refresh_from_db()
+        self.assertIn("gewissenhaft", a.ocr)
+        self.assertEqual(a.transcript["W2"], "anders")
+
+    def test_ambiguous_ocr(self):
+        from .forms import suggestions
+
+        self.assertEqual(
+            suggestions("R2: eins\nR2: zwei\nG2: drei", ["R2", "G2"]), {"G2": "drei"}
+        )
+
 
 class BootstrapTests(TestCase):
     def test_bootstrap(self):

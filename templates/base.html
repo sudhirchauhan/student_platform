@@ -25,4 +25,4 @@ summary{cursor:pointer}
 @media print{body{background:white;color:black;font:12pt/1.5 Georgia}nav,.screen,button{display:none}main,section{padding:0;border:none}h1{font-size:24pt}.tasks{break-before:page}section{break-inside:avoid}}
 </style>
 <nav><a href="/"><b>Lernatelier</b></a>{% if user.is_authenticated %}<form action="/logout/" method="post">{% csrf_token %}{{ user.username }} · <button>Abmelden</button></form>{% endif %}</nav>
-<main>{% block body %}{% endblock %}</main></html>
+<main>{% if test_instance %}<p><small>TESTBETRIEB · Nur Beispieldaten verwenden. Daten können beim Neustart verloren gehen.</small></p>{% endif %}{% block body %}{% endblock %}</main></html>

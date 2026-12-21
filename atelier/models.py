@@ -19,6 +19,7 @@ class Attempt(models.Model):
     lesson = models.SlugField(default="rucksack")
     number = models.PositiveIntegerField()
     scan = models.BinaryField()
+    ocr = models.TextField(blank=True, default="")
     transcript = models.JSONField(default=dict)
 
     class Meta:

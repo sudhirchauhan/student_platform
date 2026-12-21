@@ -12,7 +12,7 @@
 <a class="action" href="blatt/">Zum Druckblatt</a></section>
 {% if not parent and ready %}
 <section><small>02 · FOTO</small><h2>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</h2>
-<p>Fotografiere alle Antworten auf einem Blatt. Prüfe vor dem Senden, ob alles gut lesbar ist.</p>
+<p>Lade einen Scan oder ein Foto des Antwortblatts hoch. Prüfe vor dem Senden, ob alles gut lesbar ist.</p>
 <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ upload.as_p }}
 <img hidden id="preview" alt="Vorschau des Antwortblatts">
 <p role="status" id="notice"></p><button>Arbeit senden</button></form></section>
@@ -22,9 +22,9 @@ const preview = document.querySelector('#preview');
 input.onchange = () => {
   URL.revokeObjectURL(preview.src);
   const file = input.files[0];
-  preview.hidden = !file;
-  if (file) preview.src = URL.createObjectURL(file);
-  input.setCustomValidity(file?.size > 8000000 ? 'Bitte ein kleineres Foto wählen.' : '');
+  preview.hidden = !file || file.type === "application/pdf";
+  if (!preview.hidden) preview.src = URL.createObjectURL(file);
+  input.setCustomValidity(file?.size > 8000000 ? 'Bitte ein kleinere Datei wählen.' : '');
   document.querySelector('#notice').textContent = input.validationMessage;
 };
 input.form.onsubmit = () => {

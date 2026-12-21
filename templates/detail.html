@@ -13,6 +13,7 @@ Schreibe alle Antworten nochmals auf ein Blatt und gib es über den Lernstart ab
 <div class="screen">
 <details {% if not a.transcript %}open{% endif %}><summary>Antwortblatt ansehen</summary><img src="/bild/{{ a.pk }}/" alt="Eingereichtes Antwortblatt"></details>
 {% if parent %}
+{% if a.ocr %}<details {% if not a.transcript %}open{% endif %}><summary>OCR-Original · ungeprüft</summary><section dir="auto">{{ a.ocr|linebreaksbr }}</section></details>{% endif %}
 <section>
 {% if current %}<details {% if form.errors %}open{% endif %}><summary>Bewertung ändern und Verlauf ansehen</summary>
 {% for review in a.reviews.all %}<p>{{ review.created }} · {{ review.author }} · {{ review.feedback }} {{ review.reason }}</p>{% endfor %}{% endif %}
