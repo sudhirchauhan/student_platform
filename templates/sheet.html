@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block body %}
+<button onclick="print()">Drucken oder als PDF speichern</button>
+<p><small>01 · LESETEXT · 1 / 2</small></p>
+<h1>Der vergessene Rucksack</h1>
+{% for p in passage %}<p><b>{{ forloop.counter }}</b> &nbsp; {{ p }}</p>{% endfor %}
+<section class="tasks"><small>01 · ANTWORTBLATT · 2 / 2</small>
+<h2>Der vergessene Rucksack</h2>
+{% for key,q in questions.items %}<p><b>{{ key }}</b> · {{ q }}</p><div class="lines"></div>{% endfor %}</section>
+{% endblock %}
