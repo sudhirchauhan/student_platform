@@ -1,3 +1,6 @@
+import base64
+from django.http import Http404
+from .guides import available, guardian_guide
 from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
@@ -50,6 +53,7 @@ def catalogue(request):
                 key=key,
                 pack=pack,
                 assigned=key in family.lessons,
+                has_guide=parent and key in family.lessons and available(key, pack),
                 latest=latest,
                 reviewed=latest and latest.reviews.exists(),
             )
@@ -104,6 +108,7 @@ def home(request, key):
             history=history,
             key=key,
             pack=family.lessons[key],
+            has_guide=parent and available(key, family.lessons[key]),
             ready=ready,
             upload=upload,
             last=last,
@@ -148,6 +153,7 @@ def detail(request, pk):
     )
     pack = family.lessons[a.lesson]
     questions = pack["questions"]
+    guide = guardian_guide(request.user, family, a.lesson) if parent else None
     current = a.reviews.first()
     data = request.POST if request.method == "POST" else None
     form = None
@@ -163,6 +169,8 @@ def detail(request, pk):
                 rubric=pack.get("criteria", {}),
                 points=pack.get("points"),
                 prompts=questions,
+                guide_notes=guide["notes"] if guide else None,
+                answers=a.transcript,
                 override=bool(current),
                 initial=initial,
             )
@@ -202,7 +210,15 @@ def detail(request, pk):
     return render(
         request,
         "detail.html",
-        dict(a=a, pack=pack, parent=parent, current=current, form=form, scores=scores),
+        dict(
+            a=a,
+            pack=pack,
+            has_guide=bool(guide),
+            parent=parent,
+            current=current,
+            form=form,
+            scores=scores,
+        ),
     )
 
 
@@ -227,3 +243,17 @@ def lesson_pdf(request, key):
         content_type="application/pdf",
         headers={"Content-Disposition": f'inline; filename="{key}.pdf"'},
     )
+
+
+@never_cache
+@login_required
+def parent_pdf(request, key):
+    guide = guardian_guide(request.user, household(request), key)
+    if not guide:
+        raise Http404
+    response = HttpResponse(
+        base64.b64decode(guide["pdf"]), content_type="application/pdf"
+    )
+    response["Content-Disposition"] = f'inline; filename="{key}-parent-en.pdf"'
+    response["X-Robots-Tag"] = "noindex, noarchive"
+    return response

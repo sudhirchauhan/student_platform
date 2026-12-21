@@ -6,6 +6,7 @@
 <div class="reader">
 <div class="bar">
 <a href="/" aria-label="{% translate 'Zurück zu den Lektionen' %}">‹ <span>{% translate 'Lektionen' %}</span></a>
+{% if has_guide %}<a class="guide" href="/lernen/{{ key }}/parent.pdf" target="_blank" rel="noopener">{% if lang == 'en' %}Parent guide{% else %}Elternleitfaden{% endif %} · PDF (EN) ↗</a>{% endif %}
 <div class="modes" aria-label="{% translate 'Ansicht' %}">
 <a href="#text">{% translate 'Lesetext' %}</a><a href="#aufgaben">{% translate 'Aufgaben' %}</a><a href="#pdf">PDF</a>
 <a href="#abgabe">{% if last and ready %}{% translate 'Rückmeldung' %}{% else %}{% translate 'Abgabe' %}{% endif %}</a>

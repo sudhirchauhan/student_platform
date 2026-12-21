@@ -58,3 +58,7 @@ The free Render test service uses temporary SQLite storage because the workspace
 ### PDF viewer
 
 The learner preview and household review use locally served Mozilla PDF.js (pdfjs-dist 5.4.624, Apache 2.0, files and licenses under public/pdfjs). Upload up to 12 pages and 8 MB. Use the arrows to navigate, + and − to zoom, and ↻ to rotate the view. The viewer keeps the original PDF unchanged. PDFs from before this update only have a JPEG preview stored. New PDFs retain all pages and any embedded metadata, so use synthetic samples. PDFium still extracts the text layer server-side.
+
+## Private parent guides
+
+The three English Detektiv-Akademie resources in `private/` are encrypted with Fernet. Configure `PARENT_GUIDE_KEY` through the deployment secret manager. Preserve this key when migrating services. Without it, manual scoring remains available. Never commit the plaintext guide or the key. Guardian accounts can open the assigned lesson's English PDF and see the marking notes after transcript confirmation. Feedback entered by guardians is visible to learners. Close private PDF tabs before sharing a device.

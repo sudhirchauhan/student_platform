@@ -1,3 +1,5 @@
+from django.utils.translation import get_language
+from django.utils.html import format_html
 from django.utils.translation import gettext as _
 import re
 from io import BytesIO
@@ -96,7 +98,15 @@ class Transcript(forms.Form):
 
 class Marking(forms.Form):
     def __init__(
-        self, *args, rubric, points=None, prompts=None, override=False, **kwargs
+        self,
+        *args,
+        rubric,
+        points=None,
+        prompts=None,
+        guide_notes=None,
+        answers=None,
+        override=False,
+        **kwargs,
     ):
         super().__init__(*args, **kwargs)
         for key, limit in (points or {}).items():
@@ -105,6 +115,15 @@ class Marking(forms.Form):
                 min_value=0,
                 max_value=limit,
             )
+            if guide_notes:
+                note = guide_notes[key]
+                self.fields[key].help_text = format_html(
+                    '<div class="anchor" lang="en">{}<blockquote lang="de">{}</blockquote>'
+                    "<strong>Marking guide · Private</strong><br>{}</div>",
+                    note["prompt"],
+                    answers[key],
+                    note["mark"],
+                )
         for key, criteria in rubric.items():
             self.fields[key] = forms.MultipleChoiceField(
                 label=key,
@@ -116,5 +135,12 @@ class Marking(forms.Form):
             label=_("Rückmeldung mit Textbeleg und Übungsauftrag"),
             widget=forms.Textarea(attrs={"rows": 4}),
         )
+        if guide_notes:
+            self.fields["feedback"].help_text = (
+                "Shared with the learner. Name one strength, cite a detail from the answer "
+                "and give one concrete revision task. Keep the private key out of feedback."
+                if get_language() == "en"
+                else "Für das Kind sichtbar. Nenne eine Stärke, einen Beleg und einen konkreten Übungsauftrag. Keine Lösungen einfügen."
+            )
         if override:
             self.fields["reason"] = forms.CharField(label=_("Grund für die Änderung"))

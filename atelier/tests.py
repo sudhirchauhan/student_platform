@@ -264,3 +264,51 @@ class BootstrapTests(TestCase):
             self.client.post("/sprache/", {"language": "en"}).status_code, 403
         )
         self.assertContains(self.client.get("/"), "Meine Lektionen")
+
+    def test_private_guide(self):
+        from unittest.mock import patch
+        from .lesson import ACADEMY
+        import base64
+
+        key = "u01-l01"
+        family = Family.objects.create(
+            guardian=User.objects.create_user("ga"),
+            learner=User.objects.create_user("la"),
+            lessons=ACADEMY,
+        )
+        other = Family.objects.create(
+            guardian=User.objects.create_user("gb"),
+            learner=User.objects.create_user("lb"),
+        )
+        url = f"/lernen/{key}/parent.pdf"
+        a = Attempt.objects.create(
+            family=family,
+            lesson=key,
+            number=1,
+            scan=b"",
+            transcript={code: "<b>Answer</b>" for code in ACADEMY[key]["order"]},
+        )
+        path = f"/arbeit/{a.pk}/"
+        self.assertEqual(self.client.get(url).status_code, 302)
+        self.client.force_login(family.learner)
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertNotContains(self.client.get(path), "parent.pdf")
+        self.client.force_login(other.guardian)
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.client.force_login(family.guardian)
+        with patch.dict("os.environ", PARENT_GUIDE_KEY=""):
+            self.assertEqual(self.client.get(url).status_code, 404)
+        fake = {
+            "pdf": base64.b64encode(b"private"),
+            "notes": {
+                code: {"prompt": "Prompt", "mark": "PRIVATE_ANCHOR"}
+                for code in ACADEMY[key]["order"]
+            },
+        }
+        with patch("atelier.views.guardian_guide", return_value=fake):
+            r = self.client.get(url)
+            self.assertEqual(r.content, b"private")
+            self.assertIn("no-store", r["Cache-Control"])
+            r = self.client.get(path)
+            self.assertContains(r, "PRIVATE_ANCHOR", count=24)
+            self.assertContains(r, "&lt;b&gt;Answer&lt;/b&gt;")

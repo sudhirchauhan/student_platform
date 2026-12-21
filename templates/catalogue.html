@@ -20,6 +20,7 @@
 <div class="info"><span>{{ card.pack.subject }} · {{ card.pack.questions|length }} {% translate 'Aufgaben' %}</span>
 <h2 lang="{{ card.pack.lang }}" dir="auto">{{ card.pack.title }}</h2>
 <span class="badge {% if card.latest and not card.reviewed %}amber{% endif %}">{% if card.reviewed %}{% translate 'Bewertet' %}{% elif card.latest %}{% translate 'In Prüfung' %}{% elif card.assigned %}{% translate 'Bereit' %}{% else %}{% translate 'Nicht zugewiesen' %}{% endif %}</span></div>
+{% if card.has_guide %}<a class="guide" href="/lernen/{{ card.key }}/parent.pdf" target="_blank" rel="noopener">{% if lang == 'en' %}Parent guide{% else %}Elternleitfaden{% endif %} · PDF (EN) ↗</a>{% endif %}
 {% if not card.assigned %}<form method="post">{% csrf_token %}<button class="outline" name="lesson" value="{{ card.key }}">+ {% translate 'Zuweisen' %}</button></form>
 {% elif card.latest and not card.reviewed and parent %}<a class="action" href="/arbeit/{{ card.latest.pk }}/">{% translate 'Arbeit prüfen' %} →</a>
 {% else %}<a class="action" href="/lernen/{{ card.key }}/{% if card.latest %}#abgabe{% endif %}">{% if card.reviewed %}{% translate 'Zur Rückmeldung' %}{% elif card.latest %}{% translate 'Zur Abgabe' %}{% else %}{% translate 'Lektion öffnen' %}{% endif %} →</a>{% endif %}

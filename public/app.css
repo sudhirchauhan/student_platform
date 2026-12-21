@@ -184,3 +184,8 @@ main:has(.split) .back{margin-bottom:5px;align-self:start}
  nav:has(.language) .brand{font-size:16px}
 }
 @media(max-width:350px){nav:has(.language) .brand img{display:none}}
+.guide{font-size:14px;grid-column:1/-1}
+.anchor{margin-top:8px;border-left:3px solid #45816e;padding:12px;background:#edf6ef;font-size:15px}
+.anchor blockquote{background:white;margin:10px 0;padding:10px;white-space:pre-wrap}
+@media(max-width:960px){.reader .bar:has(.guide){flex-wrap:wrap}.reader .bar .guide{font-size:13px;padding:4px}.reader .bar:has(.guide) .modes{order:4;width:100%;justify-content:center}}
+@media print{.guide,.anchor{display:none}}

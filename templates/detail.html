@@ -3,7 +3,7 @@
 {% block title %}{% translate 'Versuch' %} {{ a.number }} · {{ pack.title }}{% endblock %}
 {% block body %}
 <a class="back" href="/lernen/{{ a.lesson }}/">← {{ pack.title }}</a>
-<div class="heading"><h1>{% if current %}{% translate 'Rückmeldung' %}{% elif not parent %}Arbeit eingereicht{% elif a.transcript %}{% translate 'Arbeit bewerten' %}{% else %}{% translate 'Abschrift prüfen' %}{% endif %}</h1><span class="badge">{% translate 'Versuch' %} {{ a.number }}</span></div>
+<div class="heading"><h1>{% if current %}{% translate 'Rückmeldung' %}{% elif not parent %}Arbeit eingereicht{% elif a.transcript %}{% translate 'Arbeit bewerten' %}{% else %}{% translate 'Abschrift prüfen' %}{% endif %}</h1>{% if has_guide %}<a class="guide" href="/lernen/{{ a.lesson }}/parent.pdf" target="_blank" rel="noopener">{% if lang == 'en' %}Parent guide{% else %}Elternleitfaden{% endif %} · PDF (EN) ↗</a>{% endif %}<span class="badge">{% translate 'Versuch' %} {{ a.number }}</span></div>
 <div class="split review">
 <section class="screen document">
 <details open><summary>{% translate 'Antwortblatt ansehen' %}</summary>{% include "viewer.html" %}</details>
@@ -22,7 +22,7 @@
 <div class="screen">
 {% if current %}<details {% if form.errors %}open{% endif %}><summary>{% translate 'Bewertung ändern' %}</summary>
 {% for review in a.reviews.all %}<p>{{ review.created }} · {{ review.author }} · {{ review.feedback }} {{ review.reason }}</p>{% endfor %}{% endif %}
-{% if a.transcript %}<small>{% translate 'Schritt 2 von 2' %}</small><p>{% if pack.points %}{% translate 'Vergib die Punkte manuell. Kein Lösungsschlüssel hinterlegt.' %}{% else %}{% translate 'Markiere jedes erfüllte Kriterium. Jedes Häkchen zählt einen Punkt.' %}{% endif %}</p>{% else %}<small>{% translate 'Schritt 1 von 2' %}</small><p>{% translate 'Vergleiche die Abschrift mit dem Blatt. Übernimm auch Schreibfehler.' %}</p>{% endif %}
+{% if a.transcript %}<small>{% translate 'Schritt 2 von 2' %}</small><p>{% if has_guide %}{% if lang == 'en' %}Compare each answer with the private guide, then enter the points earned.{% else %}Vergleiche jede Antwort mit dem Leitfaden und trage die Punkte ein.{% endif %}{% elif pack.points %}{% translate 'Vergib die Punkte manuell. Kein Lösungsschlüssel hinterlegt.' %}{% else %}{% translate 'Markiere jedes erfüllte Kriterium. Jedes Häkchen zählt einen Punkt.' %}{% endif %}</p>{% else %}<small>{% translate 'Schritt 1 von 2' %}</small><p>{% translate 'Vergleiche die Abschrift mit dem Blatt. Übernimm auch Schreibfehler.' %}</p>{% endif %}
 <form method="post">{% csrf_token %}<input type="hidden" name="stage" value="{% if a.transcript %}mark{% else %}confirm{% endif %}"><div class="fields">{{ form.as_div }}</div><div class="save"><button>{% if a.transcript %}{% translate 'Bewertung speichern' %}{% else %}{% translate 'Abschrift bestätigen' %} →{% endif %}</button></div></form>
 {% if current %}</details>{% endif %}</div>
 {% endif %}
