@@ -21,7 +21,7 @@
 <div class="screen">
 {% if current %}<details {% if form.errors %}open{% endif %}><summary>Bewertung ändern</summary>
 {% for review in a.reviews.all %}<p>{{ review.created }} · {{ review.author }} · {{ review.feedback }} {{ review.reason }}</p>{% endfor %}{% endif %}
-{% if a.transcript %}<small>Schritt 2 von 2</small><p>Markiere jedes erfüllte Kriterium. Jedes Häkchen zählt einen Punkt.</p>{% else %}<small>Schritt 1 von 2</small><p>Vergleiche die Abschrift mit dem Blatt. Übernimm auch Schreibfehler.</p>{% endif %}
+{% if a.transcript %}<small>Schritt 2 von 2</small><p>{% if pack.points %}Vergib die Punkte manuell. Kein Lösungsschlüssel hinterlegt.{% else %}Markiere jedes erfüllte Kriterium. Jedes Häkchen zählt einen Punkt.{% endif %}</p>{% else %}<small>Schritt 1 von 2</small><p>Vergleiche die Abschrift mit dem Blatt. Übernimm auch Schreibfehler.</p>{% endif %}
 <form method="post">{% csrf_token %}<input type="hidden" name="stage" value="{% if a.transcript %}mark{% else %}confirm{% endif %}"><div class="fields">{{ form.as_div }}</div><div class="save"><button>{% if a.transcript %}Bewertung speichern{% else %}Abschrift bestätigen →{% endif %}</button></div></form>
 {% if current %}</details>{% endif %}</div>
 {% endif %}

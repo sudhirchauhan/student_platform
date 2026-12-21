@@ -1,3 +1,4 @@
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.db.models import Q
@@ -16,7 +17,7 @@ def household(request):
     # PostgreSQL JSONB does not preserve object key order.
     for pack in family.lessons.values():
         order = pack.get("order", ["R2", "W2", "G2"])
-        for name in ("questions", "criteria"):
+        for name in ("questions", "points" if "points" in pack else "criteria"):
             pack[name] = {k: pack[name][k] for k in order}
     return family
 
@@ -158,7 +159,12 @@ def detail(request, pk):
         else:
             initial = {**current.marks, "feedback": current.feedback} if current else {}
             form = Marking(
-                data, rubric=pack["criteria"], override=bool(current), initial=initial
+                data,
+                rubric=pack.get("criteria", {}),
+                points=pack.get("points"),
+                prompts=questions,
+                override=bool(current),
+                initial=initial,
             )
     if data is not None:
         if not parent:
@@ -171,7 +177,10 @@ def detail(request, pk):
                 a.transcript = {k: values[k] for k in questions}
                 a.save(update_fields=["transcript"])
             else:
-                marks = {k: sorted(set(values[k])) for k in questions}
+                marks = {
+                    k: values[k] if "points" in pack else sorted(set(values[k]))
+                    for k in questions
+                }
                 a.reviews.create(
                     author=request.user,
                     marks=marks,
@@ -179,11 +188,17 @@ def detail(request, pk):
                     reason=values.get("reason", ""),
                 )
             return redirect(detail, pk=pk)
-    scores = (
-        {k: f"{len(current.marks[k])} / {len(v)}" for k, v in pack["criteria"].items()}
-        if current
-        else {}
-    )
+    if current and "points" in pack:
+        scores = {k: f"{current.marks[k]} / {v}" for k, v in pack["points"].items()}
+    else:
+        scores = (
+            {
+                k: f"{len(current.marks[k])} / {len(v)}"
+                for k, v in pack["criteria"].items()
+            }
+            if current
+            else {}
+        )
     return render(
         request,
         "detail.html",
@@ -193,14 +208,22 @@ def detail(request, pk):
 
 @never_cache
 @login_required
+@xframe_options_sameorigin
 def lesson_pdf(request, key):
     from .worksheet import printable
 
     pack = household(request).lessons.get(key)
     if not pack:
         return HttpResponseForbidden()
+    from .lesson import ACADEMY
+    from django.conf import settings
+
+    if key in ACADEMY:
+        content = (settings.BASE_DIR / "lessons" / key / "lesson.pdf").read_bytes()
+    else:
+        content = printable(pack)
     return HttpResponse(
-        printable(pack),
+        content,
         content_type="application/pdf",
         headers={"Content-Disposition": f'inline; filename="{key}.pdf"'},
     )

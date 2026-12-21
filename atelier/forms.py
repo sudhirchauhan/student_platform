@@ -94,8 +94,16 @@ class Transcript(forms.Form):
 
 
 class Marking(forms.Form):
-    def __init__(self, *args, rubric, override=False, **kwargs):
+    def __init__(
+        self, *args, rubric, points=None, prompts=None, override=False, **kwargs
+    ):
         super().__init__(*args, **kwargs)
+        for key, limit in (points or {}).items():
+            self.fields[key] = forms.IntegerField(
+                label=f"{key} · {prompts[key]} (0–{limit} P.)",
+                min_value=0,
+                max_value=limit,
+            )
         for key, criteria in rubric.items():
             self.fields[key] = forms.MultipleChoiceField(
                 label=key,

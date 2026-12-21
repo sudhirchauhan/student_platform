@@ -9,7 +9,7 @@
 <a href="#text">Lesetext</a><a href="#aufgaben">Aufgaben</a><a href="#pdf">PDF</a>
 <a href="#abgabe">{% if last and ready %}Rückmeldung{% else %}Abgabe{% endif %}</a>
 </div>
-<button onclick="window.print()" aria-label="Ganze Lektion drucken">
+<button {% if pack.sessions %}id="print-pack"{% else %}onclick="window.print()"{% endif %} aria-label="Ganze Lektion drucken">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h2"/></svg>Drucken</button>
 </div>
 <div class="book">
@@ -21,7 +21,17 @@
 <article id="aufgaben" lang="{{ pack.lang }}">
 <small>{{ pack.subject }} &nbsp; / &nbsp; Aufgaben</small>
 <h2 dir="auto">{{ pack.title }}</h2>
+{% if pack.sessions %}
+{% for session in pack.sessions %}
+{% if forloop.counter == 3 %}<p><b>Wortschatz</b>{{ pack.vocabulary|join:", " }}</p>{% endif %}
+{% if forloop.counter == 4 %}<h3>Sprachwerkstatt</h3>
+{% for note in pack.notes %}<p><b>{{ note.title }}</b>{{ note.text }}</p>{% endfor %}{% endif %}
+<h3>{{ forloop.counter }} · {{ session.title }}</h3>
+{% for item in session.items %}<div class="exercise"><p><b>{{ item.id }} · {{ item.points }} P.</b>{{ item.prompt_de }}</p></div>{% endfor %}
+{% endfor %}
+{% else %}
 {% for id,prompt in pack.questions.items %}<div class="exercise"><p dir="auto"><b>{{ id }}</b>{{ prompt }}</p><div class="lines"><i></i><i></i><i></i><i></i></div></div>{% endfor %}
+{% endif %}
 </article>
 <div id="pdf" hidden><p role="status"></p></div>
 <div id="abgabe"><h2>{{ pack.title }}</h2>

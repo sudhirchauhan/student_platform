@@ -38,3 +38,40 @@ PACKS = {
     p.stem: load_pack(p)
     for p in sorted((Path(__file__).resolve().parent.parent / "lessons").glob("*.json"))
 }
+
+
+def academy_pack(key):
+    directory = Path(__file__).resolve().parent.parent / "lessons" / key
+    source = json.loads((directory / "lesson.json").read_text(encoding="utf8"))
+    items = source["items"]
+    order = [item["id"] for item in items]
+    if (
+        source["id"].lower() != key
+        or len(set(order)) != 24
+        or [i for s in source["sessions"] for i in s["item_ids"]] != order
+        or sum(item["points"] for item in items) != source["total_points"]
+    ):
+        raise ImproperlyConfigured(key)
+    return dict(
+        title=f'{source["sequence"]:02} · {source["title_de"]}',
+        subject="Die Detektiv-Akademie · OS1",
+        lang=source["locale"],
+        passage=[p["text"] for p in source["paragraphs"]],
+        questions={i["id"]: i["prompt_de"] for i in items},
+        points={i["id"]: i["points"] for i in items},
+        sessions=[
+            dict(
+                title=s["title_de"],
+                items=[i for i in items if i["id"] in s["item_ids"]],
+            )
+            for s in source["sessions"]
+        ],
+        notes=source["teaching_notes"],
+        vocabulary=source["target_vocabulary"],
+        order=order,
+        version=source["version"],
+    )
+
+
+ACADEMY = {key: academy_pack(key) for key in ("u01-l01", "u01-l02", "u01-l03")}
+PACKS = {**ACADEMY, **PACKS}

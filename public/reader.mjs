@@ -115,3 +115,25 @@ window.addEventListener('hashchange',fromHash);
 if(reader.querySelector('.errorlist'))open('abgabe');
 else fromHash();
 new ResizeObserver(renderPage).observe(book);
+
+// Preserve the authored handwriting regions and page identifiers when printing.
+const printPack = byId('print-pack');
+if (printPack) {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = "position:fixed;width:1px;height:1px;left:-10px;top:0;border:0";
+  frame.tabIndex = -1;
+  frame.title = 'Druckfassung';
+  frame.src = 'lektion.pdf';
+  let loaded = false;
+  frame.onload = () => { loaded = true; };
+  document.body.append(frame);
+  printPack.onclick = () => {
+    if (loaded && navigator.pdfViewerEnabled) {
+      try {
+        frame.contentWindow.print();
+        return;
+      } catch { /* Some mobile browsers only support the native viewer. */ }
+    }
+    window.open('lektion.pdf','_blank','noopener');
+  };
+}

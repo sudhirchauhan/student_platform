@@ -172,12 +172,21 @@ class BootstrapTests(TestCase):
             call_command("bootstrap_family")
         family = Family.objects.get()
         self.client.force_login(family.learner)
-        self.assertCountEqual(list(family.lessons), ["rucksack", "os1-02", "os1-03"])
+        self.assertCountEqual(
+            list(family.lessons),
+            ["u01-l01", "u01-l02", "u01-l03", "rucksack", "os1-02", "os1-03"],
+        )
         for key, pack in family.lessons.items():
             page = self.client.get(f"/lernen/{key}/blatt/")
             for prompt in pack["questions"].values():
                 self.assertContains(page, prompt)
-            self.assertNotContains(page, next(iter(pack["criteria"].values()))[0])
+            if "points" in pack:
+                self.assertEqual(len(pack["questions"]), 24)
+                self.assertContains(
+                    self.client.get(f"/lernen/{key}/"), "Sprachwerkstatt"
+                )
+            else:
+                self.assertNotContains(page, next(iter(pack["criteria"].values()))[0])
 
     def test_lesson_pdf(self):
         import pypdfium2 as pdf
@@ -196,15 +205,42 @@ class BootstrapTests(TestCase):
 
         family.lessons = deepcopy(PACKS)
         for lesson in family.lessons.values():
-            for criteria in lesson["criteria"].values():
+            for criteria in lesson.get("criteria", {}).values():
                 criteria.insert(0, "PRIVATE_SENTINEL")
         family.save()
         for key, pack in PACKS.items():
             response = self.client.get(f"/lernen/{key}/lektion.pdf")
             self.assertEqual(response["Content-Type"], "application/pdf")
             with pdf.PdfDocument(response.content) as doc:
+                if "points" in pack:
+                    self.assertEqual(len(doc), 12)
                 self.assertGreaterEqual(len(doc), 2)
                 text = " ".join(page.get_textpage().get_text_bounded() for page in doc)
                 for code in pack["questions"]:
                     self.assertIn(code, text)
                     self.assertNotIn("PRIVATE_SENTINEL", text)
+
+    def test_academy_manual_scores(self):
+        from .lesson import ACADEMY
+
+        pack = ACADEMY["u01-l01"]
+        family = Family.objects.create(
+            guardian=User.objects.create_user("grader"),
+            learner=User.objects.create_user("writer"),
+            lessons=ACADEMY,
+        )
+        attempt = Attempt.objects.create(
+            family=family,
+            number=1,
+            lesson="u01-l01",
+            scan=b"",
+            transcript={k: "Beispiel" for k in pack["order"]},
+        )
+        url = f"/arbeit/{attempt.pk}/"
+        self.client.force_login(family.guardian)
+        data = dict(pack["points"], stage="mark", feedback="Gut")
+        self.client.post(url, {**data, "U01-L01-R01": 4})
+        self.assertFalse(attempt.reviews.exists())
+        self.assertRedirects(self.client.post(url, data), url)
+        self.client.force_login(family.learner)
+        self.assertContains(self.client.get(url), "3 / 3")
