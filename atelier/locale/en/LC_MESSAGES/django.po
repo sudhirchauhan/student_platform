@@ -1,0 +1,207 @@
+#
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Abmelden"
+msgstr "Sign out"
+
+msgid ""
+"Testbetrieb · Nur Beispieldaten verwenden. Daten können beim Neustart "
+"verloren gehen."
+msgstr "Test site · Use sample data only. Restarting may erase your work."
+
+msgid "Elternbereich"
+msgstr "Parent area"
+
+msgid "Lektionen filtern"
+msgstr "Filter lessons"
+
+msgid "Meine Lektionen"
+msgstr "My lessons"
+
+msgid "Lektionen"
+msgstr "Lessons"
+
+msgid "Fach oder Titel suchen"
+msgstr "Search by subject or title"
+
+msgid "Alle"
+msgstr "All"
+
+msgid "Zu prüfen"
+msgstr "To review"
+
+msgid "Rückmeldungen"
+msgstr "Feedback"
+
+msgid "Keine passenden Lektionen."
+msgstr "No matching lessons."
+
+msgid "Filter löschen"
+msgstr "Clear filters"
+
+msgid "Aufgaben"
+msgstr "Exercises"
+
+msgid "Bewertet"
+msgstr "Graded"
+
+msgid "In Prüfung"
+msgstr "Under review"
+
+msgid "Bereit"
+msgstr "Ready"
+
+msgid "Nicht zugewiesen"
+msgstr "Unassigned"
+
+msgid "Zuweisen"
+msgstr "Assign"
+
+msgid "Arbeit prüfen"
+msgstr "Review work"
+
+msgid "Zur Rückmeldung"
+msgstr "View feedback"
+
+msgid "Zur Abgabe"
+msgstr "View submission"
+
+msgid "Lektion öffnen"
+msgstr "Open lesson"
+
+msgid "Zurück zu den Lektionen"
+msgstr "Back to lessons"
+
+msgid "Ansicht"
+msgstr "View"
+
+msgid "Lesetext"
+msgstr "Reading"
+
+msgid "Rückmeldung"
+msgstr "Feedback"
+
+msgid "Abgabe"
+msgstr "Submission"
+
+msgid "Ganze Lektion drucken"
+msgstr "Print entire lesson"
+
+msgid "Drucken"
+msgstr "Print"
+
+msgid "Versuch"
+msgstr "Attempt"
+
+msgid "Bewertung ansehen"
+msgstr "View assessment"
+
+msgid "Jetzt prüfen"
+msgstr "Review now"
+
+msgid "Frühere Versuche"
+msgstr "Earlier attempts"
+
+msgid "Zugewiesen"
+msgstr "Assigned"
+
+msgid "Warten auf die Abgabe"
+msgstr "Waiting for submission"
+
+msgid "Sobald"
+msgstr "When"
+
+msgid "die Arbeit hochlädt, kannst du sie hier prüfen."
+msgstr "uploads the work, you can review it here."
+
+msgid "Verkleinern"
+msgstr "Zoom out"
+
+msgid "Vergrössern"
+msgstr "Zoom in"
+
+msgid "Vorherige Seite"
+msgstr "Previous page"
+
+msgid "Nächste Seite"
+msgstr "Next page"
+
+msgid "PDF herunterladen"
+msgstr "Download PDF"
+
+msgid "Arbeit bewerten"
+msgstr "Grade work"
+
+msgid "Abschrift prüfen"
+msgstr "Check transcript"
+
+msgid "Antwortblatt ansehen"
+msgstr "View answer sheet"
+
+msgid "OCR-Original · ungeprüft"
+msgstr "Original OCR · unverified"
+
+msgid "Bewertung"
+msgstr "Assessment"
+
+msgid "Rückmeldung drucken"
+msgstr "Print feedback"
+
+msgid "Bestätigte Antworten"
+msgstr "Confirmed answers"
+
+msgid "Bewertung ändern"
+msgstr "Edit assessment"
+
+msgid "Schritt 2 von 2"
+msgstr "Step 2 of 2"
+
+msgid "Vergib die Punkte manuell. Kein Lösungsschlüssel hinterlegt."
+msgstr "Enter scores manually. No answer key is available."
+
+msgid "Markiere jedes erfüllte Kriterium. Jedes Häkchen zählt einen Punkt."
+msgstr "Tick each criterion met. Each tick is worth one point."
+
+msgid "Schritt 1 von 2"
+msgstr "Step 1 of 2"
+
+msgid "Vergleiche die Abschrift mit dem Blatt. Übernimm auch Schreibfehler."
+msgstr ""
+"Check the transcript against the worksheet. Preserve spelling mistakes."
+
+msgid "Bewertung speichern"
+msgstr "Save assessment"
+
+msgid "Abschrift bestätigen"
+msgstr "Confirm transcript"
+
+msgid "Drehen"
+msgstr "Rotate"
+
+msgid "Antwortblatt"
+msgstr "Answer sheet"
+
+msgid "Vorschau des Antwortblatts"
+msgstr "Answer sheet preview"
+
+msgid "Datei herunterladen"
+msgstr "Download file"
+
+msgid "Alle Antworten sind lesbar und wortgetreu übertragen."
+msgstr "All answers are legible and transcribed exactly."
+
+msgid "Rückmeldung mit Textbeleg und Übungsauftrag"
+msgstr "Feedback with evidence and a practice task"
+
+msgid "Grund für die Änderung"
+msgstr "Reason for the change"
+
+msgid "Zur Lektion"
+msgstr "Back to lesson"
+
+msgid "Drucken oder als PDF speichern"
+msgstr "Print or save as PDF"

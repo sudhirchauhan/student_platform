@@ -1,5 +1,6 @@
+{% load i18n %}
 <!doctype html>
-<html lang="de-CH">
+{% get_current_language as lang %}<html lang="{% if lang == 'en' %}en{% else %}de-CH{% endif %}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Lernatelier{% endblock %}</title>
@@ -10,9 +11,13 @@
 <header><nav>
 <a class="brand" href="/"><img width="36" height="36" src="/assets/mark.svg" alt="">Lernatelier</a>
 {% if user.is_authenticated %}
-<form action="/logout/" method="post">{% csrf_token %}<span class="user">{{ user.username }}</span><button class="quiet">Abmelden</button></form>
+{% if parent and cards %}<form class="language" method="post" action="/sprache/">{% csrf_token %}
+  {% if lang == "en" %}<button class="outline" name="language" value="de" lang="de">Deutsch</button>
+  {% else %}<button class="outline" name="language" value="en" lang="en">English</button>{% endif %}
+  </form>{% endif %}
+<form action="/logout/" method="post">{% csrf_token %}<span class="user">{{ user.username }}</span><button class="quiet">{% translate 'Abmelden' %}</button></form>
 {% endif %}
 </nav></header>
 <main>{% block body %}{% endblock %}</main>
-{% if test_instance %}<footer>Testbetrieb · Nur Beispieldaten verwenden. Daten können beim Neustart verloren gehen.</footer>{% endif %}
+{% if test_instance %}<footer>{% translate 'Testbetrieb · Nur Beispieldaten verwenden. Daten können beim Neustart verloren gehen.' %}</footer>{% endif %}
 <script src="/assets/layout.js" defer></script></body></html>

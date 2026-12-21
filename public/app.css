@@ -176,3 +176,11 @@ main:has(.split) .back{margin-bottom:5px;align-self:start}
 .review .side p,.review label{font-size:14px}
 .review textarea{margin:4px 0 8px;padding:6px}
 }
+.language{margin-left:auto}
+.language button{padding:7px 12px;min-height:38px}
+@media(max-width:420px){
+ nav:has(.language){gap:5px;padding-inline:10px}
+ nav:has(.language) button{font-size:14px;padding-inline:6px}
+ nav:has(.language) .brand{font-size:16px}
+}
+@media(max-width:350px){nav:has(.language) .brand img{display:none}}

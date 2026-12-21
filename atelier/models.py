@@ -10,6 +10,9 @@ class Family(models.Model):
     learner = models.OneToOneField(
         User, on_delete=models.CASCADE, related_name="child_of"
     )
+    menu_language = models.CharField(
+        max_length=2, choices=[("de", "Deutsch"), ("en", "English")], default="de"
+    )
     lessons = models.JSONField(default=dict)
 
 

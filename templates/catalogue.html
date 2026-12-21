@@ -1,29 +1,30 @@
 {% extends 'base.html' %}
-{% block title %}Lektionen · Lernatelier{% endblock %}
+{% load i18n %}
+{% block title %}{% translate 'Lektionen' %} · Lernatelier{% endblock %}
 {% block body %}
-<div class="heading"><div><small>{% if parent %}Elternbereich · {{ family.learner.username }}{% else %}Lernbereich{% endif %}</small>
-<h1>{% if parent %}Lektionen{% else %}Meine Lektionen{% endif %}</h1></div>
-{% if cards %}<input type="search" id="filter" aria-label="Fach oder Titel suchen" placeholder="Fach oder Titel suchen">{% endif %}</div>
+<div class="heading"><div><small>{% if parent %}{% translate 'Elternbereich' %} · {{ family.learner.username }}{% else %}Lernbereich{% endif %}</small>
+<h1>{% if parent %}{% translate 'Lektionen' %}{% else %}{% translate 'Meine Lektionen' %}{% endif %}</h1></div>
+{% if cards %}<input type="search" id="filter" aria-label="{% translate 'Fach oder Titel suchen' %}" placeholder="{% translate 'Fach oder Titel suchen' %}">{% endif %}</div>
 {% if cards %}
-<div class="tabs" aria-label="Lektionen filtern">
-<button aria-pressed="true" data-filter="">Alle</button>
-<button aria-pressed="false" data-filter="open">{% if parent %}Zu prüfen{% else %}Offen{% endif %}</button>
-<button aria-pressed="false" data-filter="done">Rückmeldungen</button>
+<div class="tabs" aria-label="{% translate 'Lektionen filtern' %}">
+<button aria-pressed="true" data-filter="">{% translate 'Alle' %}</button>
+<button aria-pressed="false" data-filter="open">{% if parent %}{% translate 'Zu prüfen' %}{% else %}Offen{% endif %}</button>
+<button aria-pressed="false" data-filter="done">{% translate 'Rückmeldungen' %}</button>
 </div>
-<p hidden id="empty" role="status">Keine passenden Lektionen. <button class="quiet" id="reset">Filter löschen</button></p>
+<p hidden id="empty" role="status">{% translate 'Keine passenden Lektionen.' %} <button class="quiet" id="reset">{% translate 'Filter löschen' %}</button></p>
 {% endif %}
 <div class="catalogue">
 {% for card in cards %}
 <section class="row" data-state="{% if card.reviewed %}done{% elif card.latest and parent or not card.latest and not parent %}open{% endif %}">
 <div class="symbol color{{ forloop.counter0|divisibleby:2|yesno:'1,2' }}" aria-hidden="true">{% if card.pack.subject == 'Mathematik' %}∑{% else %}{{ card.pack.lang|slice:":2"|upper }}{% endif %}</div>
-<div class="info"><span>{{ card.pack.subject }} · {{ card.pack.questions|length }} Aufgaben</span>
+<div class="info"><span>{{ card.pack.subject }} · {{ card.pack.questions|length }} {% translate 'Aufgaben' %}</span>
 <h2 lang="{{ card.pack.lang }}" dir="auto">{{ card.pack.title }}</h2>
-<span class="badge {% if card.latest and not card.reviewed %}amber{% endif %}">{% if card.reviewed %}Bewertet{% elif card.latest %}In Prüfung{% elif card.assigned %}Bereit{% else %}Nicht zugewiesen{% endif %}</span></div>
-{% if not card.assigned %}<form method="post">{% csrf_token %}<button class="outline" name="lesson" value="{{ card.key }}">+ Zuweisen</button></form>
-{% elif card.latest and not card.reviewed and parent %}<a class="action" href="/arbeit/{{ card.latest.pk }}/">Arbeit prüfen →</a>
-{% else %}<a class="action" href="/lernen/{{ card.key }}/{% if card.latest %}#abgabe{% endif %}">{% if card.reviewed %}Zur Rückmeldung{% elif card.latest %}Zur Abgabe{% else %}Lektion öffnen{% endif %} →</a>{% endif %}
+<span class="badge {% if card.latest and not card.reviewed %}amber{% endif %}">{% if card.reviewed %}{% translate 'Bewertet' %}{% elif card.latest %}{% translate 'In Prüfung' %}{% elif card.assigned %}{% translate 'Bereit' %}{% else %}{% translate 'Nicht zugewiesen' %}{% endif %}</span></div>
+{% if not card.assigned %}<form method="post">{% csrf_token %}<button class="outline" name="lesson" value="{{ card.key }}">+ {% translate 'Zuweisen' %}</button></form>
+{% elif card.latest and not card.reviewed and parent %}<a class="action" href="/arbeit/{{ card.latest.pk }}/">{% translate 'Arbeit prüfen' %} →</a>
+{% else %}<a class="action" href="/lernen/{{ card.key }}/{% if card.latest %}#abgabe{% endif %}">{% if card.reviewed %}{% translate 'Zur Rückmeldung' %}{% elif card.latest %}{% translate 'Zur Abgabe' %}{% else %}{% translate 'Lektion öffnen' %}{% endif %} →</a>{% endif %}
 </section>
-{% empty %}<section>Hier erscheinen deine Lektionen, sobald sie dir zugewiesen werden.</section>{% endfor %}</div>
+{% empty %}<section>Hier erscheinen deine {% translate 'Lektionen' %}, sobald sie dir zugewiesen werden.</section>{% endfor %}</div>
 {% if cards %}
 <script>
 const search=document.querySelector('#filter');

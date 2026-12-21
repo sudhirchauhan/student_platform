@@ -2,7 +2,7 @@ const split = document.querySelector('.split');
 if (split) {
   const mobile = matchMedia('(max-width:900px)');
   const review = split.classList.contains('review');
-  const paneNames = review ? ['Antwortblatt',document.querySelector('.editing')?'Prüfen':'Übersicht'] : ['Lektion','Abgabe'];
+  const paneNames = document.documentElement.lang === 'en' ? ['Answer sheet', document.querySelector('.editing') ? 'Review' : 'Overview'] : review ? ['Antwortblatt',document.querySelector('.editing')?'Prüfen':'Übersicht'] : ['Lektion','Abgabe'];
   const panes = document.createElement('div');
   panes.className = 'panes';
   let selected = review || split.dataset.active || location.hash === '#submit' || split.querySelector('.errorlist') ? 1 : 0;

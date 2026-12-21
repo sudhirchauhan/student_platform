@@ -1,3 +1,4 @@
+const english = document.documentElement.lang === 'en';
 const root = document.querySelector('#viewer');
 const find = selector => root.querySelector(selector);
 const input = document.querySelector('[name=scan]');
@@ -13,7 +14,7 @@ async function draw() {
   find('#minus').disabled = zoom <= 1;
   find('#plus').disabled = zoom >= 3;
   find('#page').textContent = page + ' / ' + doc.numPages;
-  status.textContent = 'Seite wird geladen …';
+  status.textContent = (english ? 'Loading page …' : 'Seite wird geladen …');
   try {
     find("canvas").style.visibility = "hidden";
     const pdfPage = await doc.getPage(page);
@@ -27,14 +28,14 @@ async function draw() {
     canvas.width = viewport.width;
     canvas.height = viewport.height;
     canvas.style.cssText = 'display:block;width:' + zoom * 100 + '%';
-    canvas.setAttribute('aria-label', 'Antwortblatt, Seite ' + page);
+    canvas.setAttribute('aria-label', (english ? 'Answer sheet, page ' : 'Antwortblatt, Seite ') + page);
     await pdfPage.render({canvas, viewport}).promise;
     if (id !== renderId) return;
     find('canvas').replaceWith(canvas);
     canvas.parentElement.scrollTo(0,0);
     status.textContent = '';
   } catch {
-    if (id === renderId) status.textContent = 'Seite konnte nicht angezeigt werden.';
+    if (id === renderId) status.textContent = (english ? 'Could not display the page.' : 'Seite konnte nicht angezeigt werden.');
   }
 }
 
@@ -66,7 +67,7 @@ async function show(file) {
       image.hidden = false;
       return;
     }
-    status.textContent = 'PDF wird geladen …';
+    status.textContent = (english ? 'Loading PDF …' : 'PDF wird geladen …');
     const pdf = await import('./pdfjs/pdf.min.mjs');
     const data = await file.arrayBuffer();
     if (id !== generation) return;
@@ -85,7 +86,7 @@ async function show(file) {
     tools.hidden = false;
     await draw();
   } catch {
-    if (id === generation) status.textContent = 'PDF-Vorschau nicht verfügbar. Bitte Datei und Passwortschutz prüfen.';
+    if (id === generation) status.textContent = (english ? 'PDF preview unavailable. Check the file and password protection.' : 'PDF-Vorschau nicht verfügbar. Bitte Datei und Passwortschutz prüfen.');
   }
 }
 
@@ -105,7 +106,7 @@ if (input) {
       if (!response.ok || response.redirected) throw Error();
       await show(await response.blob());
     } catch {
-      status.textContent = 'Antwortblatt nicht verfügbar. Bitte neu anmelden.';
+      status.textContent = (english ? 'Answer sheet unavailable. Please sign in again.' : 'Antwortblatt nicht verfügbar. Bitte neu anmelden.');
     }
   }
   details.addEventListener('toggle',open);

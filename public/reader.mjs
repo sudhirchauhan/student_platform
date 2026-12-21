@@ -1,3 +1,4 @@
+const english = document.documentElement.lang === 'en';
 const byId = id => document.getElementById(id);
 const reader = document.querySelector('.reader');
 const book = reader.querySelector('.book');
@@ -22,7 +23,7 @@ async function renderPage() {
   const isPDF = mode === 'pdf';
   if (isPDF) {
     const message = panel.querySelector('p');
-    if (!panel.querySelector('canvas')) message.textContent = 'PDF wird geladen …';
+    if (!panel.querySelector('canvas')) message.textContent = (english ? 'Loading PDF …' : 'PDF wird geladen …');
     try {
       const pdf = await (pdfPromise ??= loadPDF());
       if (generation !== id) return;
@@ -36,7 +37,7 @@ async function renderPage() {
       canvas.height = viewport.height;
       canvas.style.width = Math.floor(size.width * scale) + 'px';
       canvas.style.height = Math.floor(size.height * scale) + 'px';
-      canvas.setAttribute('aria-label','PDF · Seite '+(index+1));
+      canvas.setAttribute('aria-label',(english ? 'PDF · Page ' : 'PDF · Seite ')+(index+1));
       await page.render({canvas,viewport}).promise;
       if (generation !== id) return;
       message.textContent = '';
@@ -45,7 +46,7 @@ async function renderPage() {
     } catch {
       if (id === generation) {
         pdfPromise = null;
-        message.textContent = 'PDF nicht verfügbar. Bitte Lesetext öffnen oder PDF herunterladen.';
+        message.textContent = (english ? 'PDF unavailable. Open the reading or download the PDF.' : 'PDF nicht verfügbar. Bitte Lesetext öffnen oder PDF herunterladen.');
       }
       return;
     }
@@ -128,7 +129,7 @@ if (printPack) {
   const frame = document.createElement('iframe');
   frame.style.cssText = "position:fixed;width:1px;height:1px;left:-10px;top:0;border:0";
   frame.tabIndex = -1;
-  frame.title = 'Druckfassung';
+  frame.title = (english ? 'Print version' : 'Druckfassung');
   frame.src = 'lektion.pdf';
   let loaded = false;
   frame.onload = () => { loaded = true; };

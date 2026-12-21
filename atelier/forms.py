@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 import re
 from io import BytesIO
 import pypdfium2 as pdf
@@ -89,7 +90,7 @@ class Transcript(forms.Form):
                 widget=forms.Textarea(attrs={"rows": 2, "spellcheck": "false"}),
             )
         self.fields["confirm"] = forms.BooleanField(
-            label="Alle Antworten sind lesbar und wortgetreu übertragen."
+            label=_("Alle Antworten sind lesbar und wortgetreu übertragen.")
         )
 
 
@@ -112,8 +113,8 @@ class Marking(forms.Form):
                 required=False,
             )
         self.fields["feedback"] = forms.CharField(
-            label="Rückmeldung mit Textbeleg und Übungsauftrag",
+            label=_("Rückmeldung mit Textbeleg und Übungsauftrag"),
             widget=forms.Textarea(attrs={"rows": 4}),
         )
         if override:
-            self.fields["reason"] = forms.CharField(label="Grund für die Änderung")
+            self.fields["reason"] = forms.CharField(label=_("Grund für die Änderung"))

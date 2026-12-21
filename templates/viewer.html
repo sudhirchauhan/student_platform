@@ -1,19 +1,20 @@
+{% load i18n %}
 <div id="viewer" {% if a %}data-url="/bild/{{ a.pk }}/"{% endif %}>
   <p role="status" id="view-status"></p>
   <div hidden id="tools">
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <button type="button" id="back" aria-label="Vorherige Seite">‹</button>
+      <button type="button" id="back" aria-label="{% translate 'Vorherige Seite' %}">‹</button>
       <span id="page" aria-live="polite"></span>
-      <button type="button" id="next" aria-label="Nächste Seite">›</button>
-      <button type="button" id="minus" aria-label="Verkleinern">−</button>
-      <button type="button" id="plus" aria-label="Vergrössern">+</button>
-      <button type="button" id="rotate" aria-label="Drehen">↻</button>
+      <button type="button" id="next" aria-label="{% translate 'Nächste Seite' %}">›</button>
+      <button type="button" id="minus" aria-label="{% translate 'Verkleinern' %}">−</button>
+      <button type="button" id="plus" aria-label="{% translate 'Vergrössern' %}">+</button>
+      <button type="button" id="rotate" aria-label="{% translate 'Drehen' %}">↻</button>
     </div>
     <div style="overflow:auto;max-height:70vh;background:#edece6;margin-top:1em" tabindex="0">
-      <canvas style="display:block" aria-label="Antwortblatt"></canvas>
+      <canvas style="display:block" aria-label="{% translate 'Antwortblatt' %}"></canvas>
     </div>
   </div>
-  <img hidden alt="Vorschau des Antwortblatts">
-  {% if a %}<a href="/bild/{{ a.pk }}/" download>Datei herunterladen</a>{% endif %}
+  <img hidden alt="{% translate 'Vorschau des Antwortblatts' %}">
+  {% if a %}<a href="/bild/{{ a.pk }}/" download>{% translate 'Datei herunterladen' %}</a>{% endif %}
 </div>
 <script type="module" src="/assets/viewer.mjs"></script>

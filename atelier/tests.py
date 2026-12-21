@@ -244,3 +244,23 @@ class BootstrapTests(TestCase):
         self.assertRedirects(self.client.post(url, data), url)
         self.client.force_login(family.learner)
         self.assertContains(self.client.get(url), "3 / 3")
+
+    def test_parent_language(self):
+        family = Family.objects.create(
+            guardian=User.objects.create_user("guardian"),
+            learner=User.objects.create_user("pupil"),
+        )
+        self.client.force_login(family.guardian)
+        self.assertContains(self.client.get("/"), "English")
+        self.assertRedirects(self.client.post("/sprache/", {"language": "en"}), "/")
+        self.client.post("/", {"lesson": "rucksack"})
+        self.client.logout()
+        self.client.force_login(family.guardian)
+        self.assertContains(self.client.get("/"), "Open lesson")
+        self.assertContains(self.client.get("/lernen/rucksack/"), "Print entire lesson")
+        self.assertContains(self.client.get("/lernen/rucksack/"), "Um halb sieben")
+        self.client.force_login(family.learner)
+        self.assertEqual(
+            self.client.post("/sprache/", {"language": "en"}).status_code, 403
+        )
+        self.assertContains(self.client.get("/"), "Meine Lektionen")
