@@ -29,7 +29,7 @@ class Upload(forms.Form):
         strip=False,
         label="OCR-Text (optional)",
         help_text="Bei PDF wird die Textebene übernommen. Alternativ hier einfügen, je Antwort eine Zeile mit Aufgabennummer, z. B. R2: …",
-        widget=forms.Textarea(attrs={"rows": 3, "spellcheck": "false"}),
+        widget=forms.Textarea(attrs={"rows": 2, "spellcheck": "false"}),
     )
 
     def clean_scan(self):
@@ -86,7 +86,7 @@ class Transcript(forms.Form):
                 label=f"{key} · {prompt}",
                 strip=False,
                 max_length=3000,
-                widget=forms.Textarea(attrs={"rows": 3, "spellcheck": "false"}),
+                widget=forms.Textarea(attrs={"rows": 2, "spellcheck": "false"}),
             )
         self.fields["confirm"] = forms.BooleanField(
             label="Alle Antworten sind lesbar und wortgetreu übertragen."

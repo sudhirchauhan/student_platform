@@ -1,20 +1,34 @@
 {% extends 'base.html' %}
+{% block title %}{{ pack.title }} · Lernatelier{% endblock %}
 {% block body %}
-<p><a href="/">← Alle Lektionen</a></p>
-<small>{{ pack.subject }} · {{ pack.lang }}</small>
-<h1 lang="{{ pack.lang }}" dir="auto">{{ pack.title }}</h1>
+<a class="back" href="/">← Lektionen</a>
+<div class="heading"><div><small>{{ pack.subject }} · {{ pack.questions|length }} Aufgaben</small>
+<h1 lang="{{ pack.lang }}" dir="auto">{{ pack.title }}</h1></div>
+<a class="action outline" href="blatt/">Druckansicht ↗</a></div>
+<div class="split lesson" {% if last %}data-active="side"{% endif %}>
+<section class="paper">
+<h2>Lesetext</h2>
+{% for paragraph in pack.passage %}<p lang="{{ pack.lang }}" dir="auto"><b>{{ forloop.counter }}</b> &nbsp;{{ paragraph }}</p>{% endfor %}
+<h2>Aufgaben</h2>
+{% for id,prompt in pack.questions.items %}<p lang="{{ pack.lang }}" dir="auto"><b>{{ id }}</b> &nbsp;{{ prompt }}</p>{% endfor %}
+</section>
+<div class="side">
 {% if last %}
-<section><h2>{% if ready %}Rückmeldung{% elif parent %}Arbeit prüfen{% else %}Arbeit eingereicht{% endif %}</h2>
-{% for a in history %}<p><a href="/arbeit/{{ a.pk }}/">Versuch {{ a.number }} · {% if a.reviews.exists %}Rückmeldung lesen{% elif a.transcript %}Bewertung offen{% else %}Abschrift offen{% endif %}</a></p>{% endfor %}
-</section>{% endif %}
-<section><small>01 · AUF PAPIER</small><h2>Lernblätter</h2>
-<p>{{ pack.questions|length }} Aufgaben · A4</p>
-<a class="action" href="blatt/">Zum Druckblatt</a></section>
+<section><small>Versuch {{ last.number }}</small>
+{% if ready %}<h2>Rückmeldung</h2>{{ last.reviews.first.feedback|linebreaks }}
+{% elif parent %}<h2>Arbeit prüfen</h2>{% else %}<h2>Arbeit eingereicht</h2><p>Deine Rückmeldung erscheint hier, sobald die Arbeit geprüft ist.</p>{% endif %}
+<a class="action" href="/arbeit/{{ last.pk }}/">{% if ready %}Bewertung ansehen{% elif parent %}Jetzt prüfen{% else %}Abgabe ansehen{% endif %} →</a>
+{% if last.number > 1 %}<details><summary>Frühere Versuche</summary>{% for a in history %}{% if not forloop.first %}<p><a href="/arbeit/{{ a.pk }}/">Versuch {{ a.number }}</a></p>{% endif %}{% endfor %}</details>{% endif %}
+</section>{% elif parent %}<section><small>Zugewiesen</small><h2>Warten auf die Abgabe</h2><p>Sobald {{ family.learner.username }} die Arbeit hochlädt, kannst du sie hier prüfen.</p></section>{% endif %}
 {% if not parent and ready %}
-<section><small>02 · PDF ODER FOTO</small><h2>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</h2>
-<p>Lade ein PDF mit bis zu 12 Seiten, einen Scan oder ein Foto des Antwortblatts hoch. Prüfe vor dem Senden, ob alles gut lesbar ist.</p>
-<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ upload.as_p }}
+<section id="submit"><h2>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</h2>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ upload.number }}{{ upload.number.errors }}{{ upload.non_field_errors }}
+<label class="drop" for="id_scan"><strong>↑ &nbsp; Datei auswählen</strong><span>PDF bis 12 Seiten, JPEG oder PNG · bis 8 MB</span>{{ upload.scan }}</label>
+{{ upload.scan.errors }}
 {% include "viewer.html" %}
-<p role="status" id="notice"></p><button type="submit">Arbeit senden</button></form></section>
+<details {% if upload.ocr.errors or upload.ocr.value %}open{% endif %}><summary>OCR-Text ergänzen (optional)</summary>
+<label for="id_ocr">{{ upload.ocr.help_text }}</label>{{ upload.ocr }}{{ upload.ocr.errors }}</details>
+<p role="status" id="notice"></p><button type="submit">Arbeit senden →</button></form></section>
 {% endif %}
+</div></div>
 {% endblock %}

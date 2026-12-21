@@ -53,6 +53,12 @@ def catalogue(request):
                 reviewed=latest and latest.reviews.exists(),
             )
         )
+    cards.sort(
+        key=lambda c: (
+            not (parent and c["latest"] and not c["reviewed"]),
+            not c["assigned"],
+        )
+    )
     return render(
         request, "catalogue.html", dict(cards=cards, parent=parent, family=family)
     )

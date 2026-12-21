@@ -1,29 +1,18 @@
 <!doctype html>
-<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lernatelier</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f9f8f3;color:#25312c;font:18px/1.55 system-ui,sans-serif}
-nav,main{max-width:880px;margin:auto;padding:20px 5%}
-nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d6dbd2;flex-wrap:wrap}
-h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15}
-h1{font-size:clamp(2rem,6vw,3.4rem);margin:.35em 0 .7em}
-small{color:#436457;font-weight:600;letter-spacing:.08em}
-section{background:white;border:1px solid #d6dbd2;border-radius:14px;margin:18px 0;padding:4%;overflow-wrap:anywhere}
-section h2{margin-top:0}
-a{color:#305949;text-underline-offset:4px}
-button,.action{display:inline-block;background:#325a49;color:white;font:inherit;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;text-decoration:none}
-nav button{background:none;color:#325a49;font-size:15px}
-img,input,textarea{max-width:100%}
-textarea,input:not([type=checkbox]){display:block;width:100%;font:inherit;background:white;border:1px solid #83958b;padding:9px;margin:8px 0 18px;border-radius:6px}
-fieldset{border:0;padding:0;margin:15px 0}legend{font-weight:bold}
-.errorlist{color:#922}
-summary{cursor:pointer}
-.lines{height:36mm;background:repeating-linear-gradient(transparent 0 8.7mm,#888 8.7mm 9mm);print-color-adjust:exact}
-.card:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-left:5px solid #759482}.card h2,section small+h2{margin:8px 0}button:hover,.action:hover{background:#234738;color:white}:focus-visible{outline:3px solid #ad5a28;outline-offset:4px}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}fieldset label{display:block;padding:6px} @media(max-width:520px){.action,section button{display:block;width:100%;text-align:center}.card form{width:100%}body{font-size:16px}}
-#tools button{width:auto;display:inline-block;padding:8px 15px}#tools button:disabled{opacity:.45}
-@page{size:A4;margin:18mm}
-@media print{body{background:white;color:black;font:12pt/1.5 Georgia}nav,.screen,button{display:none}main,section{padding:0;border:none}h1{font-size:24pt}.tasks{break-before:page}section{break-inside:avoid}}
-</style>
-<nav><a href="/"><b>Lernatelier</b></a>{% if user.is_authenticated %}<form action="/logout/" method="post">{% csrf_token %}{{ user.username }} · <button>Abmelden</button></form>{% endif %}</nav>
-<main>{% if test_instance %}<p><small>TESTBETRIEB · Nur Beispieldaten verwenden. Daten können beim Neustart verloren gehen.</small></p>{% endif %}{% block body %}{% endblock %}</main></html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Lernatelier{% endblock %}</title>
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/"><img width="36" height="36" src="/assets/mark.svg" alt="">Lernatelier</a>
+{% if user.is_authenticated %}
+<form action="/logout/" method="post">{% csrf_token %}<span class="user">{{ user.username }}</span><button class="quiet">Abmelden</button></form>
+{% endif %}
+</nav></header>
+<main>{% block body %}{% endblock %}</main>
+{% if test_instance %}<footer>Testbetrieb · Nur Beispieldaten verwenden. Daten können beim Neustart verloren gehen.</footer>{% endif %}
+<script src="/assets/layout.js" defer></script></body></html>

@@ -1,26 +1,29 @@
 {% extends 'base.html' %}
+{% block title %}Versuch {{ a.number }} · {{ pack.title }}{% endblock %}
 {% block body %}
-<small>{{ pack.title }} · VERSUCH {{ a.number }}</small>
+<a class="back" href="/lernen/{{ a.lesson }}/">← {{ pack.title }}</a>
+<div class="heading"><h1>{% if current %}Rückmeldung{% elif not parent %}Arbeit eingereicht{% elif a.transcript %}Arbeit bewerten{% else %}Abschrift prüfen{% endif %}</h1><span class="badge">Versuch {{ a.number }}</span></div>
+<div class="split review">
+<section class="screen document">
+<details open><summary>Antwortblatt ansehen</summary>{% include "viewer.html" %}</details>
+{% if parent and a.ocr %}<details><summary>OCR-Original · ungeprüft</summary><p dir="auto">{{ a.ocr|linebreaksbr }}</p></details>{% endif %}
+</section>
+<section class="side {% if parent and not current %}editing{% endif %}">
 {% if current %}
-<h1>Verbesserungsblatt</h1>
-<section>{% for key,score in scores.items %}<b>{{ key }}</b> · {{ score }} &emsp;{% endfor %}
+<h2>Bewertung</h2>
+<div class="scores">{% for key,score in scores.items %}<span>{{ key }} &nbsp; <b>{{ score }}</b></span>{% endfor %}</div>
 {{ current.feedback|linebreaks }}
-Schreibe alle Antworten nochmals auf ein Blatt und gib es über den Lernstart ab.</section>
-<button onclick="print()">Verbesserungsblatt drucken</button>
-{% elif a.transcript %}<h1>Bewertung offen</h1>
-{% else %}<h1>Abschrift offen</h1>{% endif %}
-{% if a.transcript %}<section><h2>Deine Antworten</h2>{% for k,t in a.transcript.items %}<b>{{ k }}</b>{{ t|linebreaks }}{% endfor %}</section>{% endif %}
-<div class="screen">
-<details {% if not a.transcript %}open{% endif %}><summary>Antwortblatt ansehen</summary>{% include "viewer.html" %}</details>
-
+<div class="screen"><button onclick="print()" class="outline">Rückmeldung drucken</button>
+{% if not parent %}<a class="action" href="/lernen/{{ a.lesson }}/#submit">Überarbeiten →</a>{% endif %}</div>
+{% elif not parent %}<h2>In Prüfung</h2><p>Deine Abgabe wurde gespeichert. Sobald die Bewertung fertig ist, findest du sie unter «Rückmeldungen».</p><a href="/">Zu meinen Lektionen →</a>{% endif %}
+{% if a.transcript %}<details><summary>Bestätigte Antworten</summary>{% for k,t in a.transcript.items %}<p><b>{{ k }}</b> &nbsp; {{ t|linebreaksbr }}</p>{% endfor %}</details>{% endif %}
 {% if parent %}
-{% if a.ocr %}<details {% if not a.transcript %}open{% endif %}><summary>OCR-Original · ungeprüft</summary><section dir="auto">{{ a.ocr|linebreaksbr }}</section></details>{% endif %}
-<section>
-{% if current %}<details {% if form.errors %}open{% endif %}><summary>Bewertung ändern und Verlauf ansehen</summary>
+<div class="screen">
+{% if current %}<details {% if form.errors %}open{% endif %}><summary>Bewertung ändern</summary>
 {% for review in a.reviews.all %}<p>{{ review.created }} · {{ review.author }} · {{ review.feedback }} {{ review.reason }}</p>{% endfor %}{% endif %}
-{% if a.transcript %}<p>Pro erfülltem Kriterium einen Punkt vergeben. Sprachliche Hinweise getrennt festhalten.</p>{% else %}<p>Übertrage auch Fehler genau. Bei unleserlichen Stellen zuerst nachfragen.</p>{% endif %}
-<form method="post">{% csrf_token %}<input type="hidden" name="stage" value="{% if a.transcript %}mark{% else %}confirm{% endif %}">{{ form.as_div }}<button>{% if a.transcript %}Bewertung speichern{% else %}Abschrift bestätigen{% endif %}</button></form>
-{% if current %}</details>{% endif %}
-</section>{% endif %}
-<p><a href="/lernen/{{ a.lesson }}/">Zur Lektion</a></p></div>
+{% if a.transcript %}<small>Schritt 2 von 2</small><p>Markiere jedes erfüllte Kriterium. Jedes Häkchen zählt einen Punkt.</p>{% else %}<small>Schritt 1 von 2</small><p>Vergleiche die Abschrift mit dem Blatt. Übernimm auch Schreibfehler.</p>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="stage" value="{% if a.transcript %}mark{% else %}confirm{% endif %}"><div class="fields">{{ form.as_div }}</div><div class="save"><button>{% if a.transcript %}Bewertung speichern{% else %}Abschrift bestätigen →{% endif %}</button></div></form>
+{% if current %}</details>{% endif %}</div>
+{% endif %}
+</section></div>
 {% endblock %}

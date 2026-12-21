@@ -15,6 +15,7 @@ async function draw() {
   find('#page').textContent = page + ' / ' + doc.numPages;
   status.textContent = 'Seite wird geladen …';
   try {
+    find("canvas").style.visibility = "hidden";
     const pdfPage = await doc.getPage(page);
     if (id !== renderId) return;
     const rotation = (pdfPage.rotate + angle) % 360;
