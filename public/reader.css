@@ -47,3 +47,32 @@ body:has(.reader) footer{font-size:12px;padding:3px 6px}
 .exercise .lines{height:32mm;background:none}
 .exercise .lines i{display:block;height:8mm;border-bottom:0.4pt solid #999}
 }
+
+/* Keep page navigation beside the sheet so the paper can use the full height. */
+@media screen and (min-width:768px) and (min-height:650px){
+  .reader:has(#pdf:not([hidden])){
+    display:grid;
+    grid-template-columns:86px minmax(0,1fr) 86px;
+    grid-template-rows:auto minmax(0,1fr);
+    background:#e4ebe8;
+  }
+  .reader:has(#pdf:not([hidden])) .bar{grid-column:1/-1;padding-block:6px}
+  .book:has(#pdf:not([hidden])){
+    grid-column:2;
+    width:100%;
+    margin:10px 0;
+    border-radius:0;
+  }
+  .reader:has(#pdf:not([hidden])) .controls{
+    flex-direction:column;
+    align-self:center;
+    background:white;
+    margin-right:12px;
+    padding:10px 4px;
+    border-radius:16px;
+    box-shadow:0 3px 16px #193f3012;
+    gap:6px;
+  }
+  .reader:has(#pdf:not([hidden])) .controls a{padding:8px 0}
+  #pdf canvas{outline:1px solid #132f241a}
+}

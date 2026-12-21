@@ -22,19 +22,20 @@ async function renderPage() {
   const isPDF = mode === 'pdf';
   if (isPDF) {
     const message = panel.querySelector('p');
-    message.textContent = 'PDF wird geladen …';
+    if (!panel.querySelector('canvas')) message.textContent = 'PDF wird geladen …';
     try {
       const pdf = await (pdfPromise ??= loadPDF());
       if (generation !== id) return;
       count = pdf.numPages;
       const page = await pdf.getPage(index+1);
       const size = page.getViewport({scale:1});
-      const scale = zoom * Math.min(book.clientWidth/size.width,book.clientHeight/size.height);
+      const scale = zoom * Math.min((book.clientWidth - 2)/size.width, (book.clientHeight - 2)/size.height);
       const viewport = page.getViewport({scale:scale*Math.min(2,devicePixelRatio)});
       const canvas = document.createElement('canvas');
       canvas.width = viewport.width;
       canvas.height = viewport.height;
-      canvas.style.width = size.width*scale+'px';
+      canvas.style.width = Math.floor(size.width * scale) + 'px';
+      canvas.style.height = Math.floor(size.height * scale) + 'px';
       canvas.setAttribute('aria-label','PDF · Seite '+(index+1));
       await page.render({canvas,viewport}).promise;
       if (generation !== id) return;
@@ -110,7 +111,12 @@ book.addEventListener('touchend',e=>{
   if(Math.abs(dx)>60 && Math.abs(e.changedTouches[0].clientY-start.clientY)<40)navigate(dx<0?1:-1);
 });
 reader.classList.add('active');
-const fromHash = ()=>open(location.hash==='#submit'?'abgabe':location.hash.slice(1));
+// Choose a default only on entry. Resizing must not reset reading progress.
+const defaultMode = matchMedia('(min-width: 768px) and (min-height: 650px)').matches ? 'pdf' : 'text';
+const fromHash = () => {
+  const requested = location.hash.slice(1);
+  open(requested === 'submit' ? 'abgabe' : requested || defaultMode);
+};
 window.addEventListener('hashchange',fromHash);
 if(reader.querySelector('.errorlist'))open('abgabe');
 else fromHash();
