@@ -158,3 +158,23 @@ class BootstrapTests(TestCase):
             call_command("bootstrap_family")
         self.assertEqual(Family.objects.count(), 1)
         self.assertTrue(self.client.login(username="kind", password="b" * 20))
+
+    def test_os1_test_assignments(self):
+        from unittest.mock import patch
+        from django.core.management import call_command
+
+        with patch.dict(
+            "os.environ",
+            TEST_INSTANCE="1",
+            GUARDIAN_PASSWORD="g" * 20,
+            LEARNER_PASSWORD="l" * 20,
+        ):
+            call_command("bootstrap_family")
+        family = Family.objects.get()
+        self.client.force_login(family.learner)
+        self.assertCountEqual(list(family.lessons), ["rucksack", "os1-02", "os1-03"])
+        for key, pack in family.lessons.items():
+            page = self.client.get(f"/lernen/{key}/blatt/")
+            for prompt in pack["questions"].values():
+                self.assertContains(page, prompt)
+            self.assertNotContains(page, next(iter(pack["criteria"].values()))[0])
