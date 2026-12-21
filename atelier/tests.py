@@ -14,11 +14,13 @@ class LessonTests(TestCase):
         Family.objects.create(guardian=self.other, learner=self.second)
         self.assertRedirects(self.client.get("/"), "/login/?next=/")
         self.client.force_login(self.child)
-        self.assertEqual(self.client.get("/blatt/").status_code, 403)
+        self.assertEqual(self.client.get("/lernen/rucksack/blatt/").status_code, 403)
         self.client.force_login(self.parent)
-        self.assertRedirects(self.client.post("/"), "/")
+        self.assertRedirects(self.client.post("/", {"lesson": "rucksack"}), "/")
         self.client.force_login(self.child)
-        self.assertContains(self.client.get("/blatt/"), "Um halb sieben")
+        self.assertContains(
+            self.client.get("/lernen/rucksack/blatt/"), "Um halb sieben"
+        )
         self.url = self.upload(1).url
 
     def upload(self, n):
@@ -26,7 +28,7 @@ class LessonTests(TestCase):
         Image.new("RGB", (80, 80), "white").save(image, "PNG")
         image.seek(0)
         image.name = "page.png"
-        return self.client.post("/", {"number": n, "scan": image})
+        return self.client.post("/lernen/rucksack/", {"number": n, "scan": image})
 
     def test_permissions(self):
         self.assertEqual(self.client.post(self.url).status_code, 403)
@@ -69,3 +71,46 @@ class LessonTests(TestCase):
         self.assertNotContains(self.client.get(self.url), "Komma erkannt")
         self.assertEqual(self.upload(2).status_code, 302)
         self.assertEqual(Attempt.objects.count(), 2)
+
+    def test_separate_packs(self):
+        self.assertNotContains(self.client.get("/"), "Au marché")
+        self.client.force_login(self.parent)
+        for key in ("marche", "zug"):
+            self.assertRedirects(self.client.post("/", {"lesson": key}), "/")
+        self.client.force_login(self.child)
+        self.assertContains(self.client.get("/lernen/marche/blatt/"), "Pourquoi Inès")
+        self.assertNotContains(self.client.get("/lernen/zug/blatt/"), "67 Minuten")
+        image = BytesIO()
+        Image.new("RGB", (20, 20)).save(image, "JPEG")
+        image.seek(0)
+        image.name = "train.jpg"
+        url = self.client.post("/lernen/zug/", {"number": 1, "scan": image}).url
+        self.assertEqual(Attempt.objects.filter(number=1).count(), 2)
+        self.client.force_login(self.parent)
+        self.assertRedirects(
+            self.client.post(
+                url, {"stage": "confirm", "Z1": "67", "Z2": "11", "confirm": "on"}
+            ),
+            url,
+        )
+        self.assertContains(self.client.get(url), "Stundenwechsel")
+        self.client.post(
+            url,
+            {"stage": "mark", "Z1": ["0", "1"], "Z2": ["1"], "feedback": "Weiter so"},
+        )
+        self.assertContains(self.client.get(url), "2 / 2")
+        self.assertFalse(Attempt.objects.get(lesson="rucksack").reviews.exists())
+
+
+class BootstrapTests(TestCase):
+    def test_bootstrap(self):
+        from unittest.mock import patch
+        from django.core.management import call_command
+
+        with patch.dict(
+            "os.environ", GUARDIAN_PASSWORD="a" * 20, LEARNER_PASSWORD="b" * 20
+        ):
+            call_command("bootstrap_family")
+            call_command("bootstrap_family")
+        self.assertEqual(Family.objects.count(), 1)
+        self.assertTrue(self.client.login(username="kind", password="b" * 20))

@@ -1,20 +1,36 @@
 {% extends 'base.html' %}
 {% block body %}
-<small>{% if parent %}ELTERNBEREICH · {{ family.learner.username }}{% else %}LERNSTART{% endif %} · 01</small>
-<h1>Der vergessene Rucksack</h1>
-{% if not family.assigned %}
-{% if parent %}<form method="post">{% csrf_token %}<button>Lektion zuweisen</button></form>{% else %}Noch keine Lektion zugewiesen.{% endif %}
-{% else %}
-<section><h2>Lernblätter</h2>Lesetext und drei Aufgaben · 2 Seiten A4<p><a class="action" href="/blatt/">Zum Druckblatt</a></p></section>
+<p><a href="/">← Alle Lektionen</a></p>
+<small>{{ pack.subject }} · {{ pack.lang }}</small>
+<h1 lang="{{ pack.lang }}" dir="auto">{{ pack.title }}</h1>
 {% if last %}
-<section><h2>Rückmeldungen</h2>
+<section><h2>{% if ready %}Rückmeldung{% elif parent %}Arbeit prüfen{% else %}Arbeit eingereicht{% endif %}</h2>
 {% for a in history %}<p><a href="/arbeit/{{ a.pk }}/">Versuch {{ a.number }} · {% if a.reviews.exists %}Rückmeldung lesen{% elif a.transcript %}Bewertung offen{% else %}Abschrift offen{% endif %}</a></p>{% endfor %}
 </section>{% endif %}
-{% if not parent %}
-<section><h2>Arbeit abgeben</h2>
-{% if ready %}<p>Fotografiere alle drei Antworten zusammen auf einem Blatt.</p>
-<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ upload.as_p }}<button>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</button></form>
-{% else %}Deine Arbeit wird geprüft.{% endif %}</section>
-<small>Sprachstudio · geplant</small>
-{% endif %}{% endif %}
+<section><small>01 · AUF PAPIER</small><h2>Lernblätter</h2>
+<p>{{ pack.questions|length }} Aufgaben · A4</p>
+<a class="action" href="blatt/">Zum Druckblatt</a></section>
+{% if not parent and ready %}
+<section><small>02 · FOTO</small><h2>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</h2>
+<p>Fotografiere alle Antworten auf einem Blatt. Prüfe vor dem Senden, ob alles gut lesbar ist.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ upload.as_p }}
+<img hidden id="preview" alt="Vorschau des Antwortblatts">
+<p role="status" id="notice"></p><button>Arbeit senden</button></form></section>
+<script>
+const input = document.querySelector('[name=scan]');
+const preview = document.querySelector('#preview');
+input.onchange = () => {
+  URL.revokeObjectURL(preview.src);
+  const file = input.files[0];
+  preview.hidden = !file;
+  if (file) preview.src = URL.createObjectURL(file);
+  input.setCustomValidity(file?.size > 8000000 ? 'Bitte ein kleineres Foto wählen.' : '');
+  document.querySelector('#notice').textContent = input.validationMessage;
+};
+input.form.onsubmit = () => {
+  input.form.querySelector('button').disabled = true;
+  document.querySelector('#notice').textContent = 'Arbeit wird gesendet …';
+};
+</script>
+{% endif %}
 {% endblock %}

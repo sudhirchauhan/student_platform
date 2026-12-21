@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block body %}
+<small>{% if parent %}ELTERNBEREICH · {{ family.learner.username }}{% else %}LERNSTART{% endif %}</small>
+<h1>{% if parent %}Lektionen auswählen{% else %}Meine Lektionen{% endif %}</h1>
+<p>{% if parent %}Wähle eine Lektion aus oder prüfe eine eingereichte Arbeit.{% else %}Drucke die Aufgaben aus und löse sie in Ruhe auf Papier.{% endif %}</p>
+{% if cards %}
+<label for="filter">Fach oder Titel suchen</label>
+<input type="search" id="filter" placeholder="z. B. Mathematik">
+<p hidden id="empty" role="status">Keine passende Lektion gefunden.</p>
+{% endif %}
+{% for card in cards %}
+<section class="card">
+<div><small>{{ card.pack.subject }} · {{ card.pack.lang }}</small>
+<h2 lang="{{ card.pack.lang }}" dir="auto">{{ card.pack.title }}</h2>
+{{ card.pack.questions|length }} Aufgaben · {% if card.reviewed %}Rückmeldung vorhanden{% elif card.latest %}In Prüfung{% elif card.assigned %}Bereit zum Start{% else %}Noch offen{% endif %}</div>
+{% if not card.assigned %}
+<form method="post">{% csrf_token %}<button name="lesson" value="{{ card.key }}">Zuweisen</button></form>
+{% elif card.latest and not card.reviewed and parent %}
+<a class="action" href="/arbeit/{{ card.latest.pk }}/">Arbeit prüfen</a>
+{% else %}<a class="action" href="/lernen/{{ card.key }}/">Lektion öffnen</a>{% endif %}
+</section>
+{% empty %}<section>Hier erscheinen deine Lektionen, sobald sie dir zugewiesen werden.</section>{% endfor %}
+<script>
+document.querySelector('#filter')?.addEventListener('input', event => {
+  const query = event.target.value.trim().toLowerCase();
+  for (const card of document.querySelectorAll('.card')) {
+    card.hidden = !card.textContent.toLowerCase().includes(query);
+  }
+  document.querySelector('#empty').hidden = !!document.querySelector('.card:not([hidden])');
+});
+</script>
+{% endblock %}

@@ -1,20 +1,40 @@
-PASSAGE = [
-    "Um halb sieben klingelte Leons Wecker. «Nur noch fünf Minuten», murmelte er und zog die Decke über den Kopf. Als er wieder auf die Uhr schaute, war es sieben. Leon zog sich hastig an. Auf dem Küchentisch lag ein Zettel mit der Aufschrift «Rechner mitnehmen». Leon sah ihn, prüfte aber nur die Uhr. Er rannte zum Bus.",
-    "In der Schule fragte Mia, ob sie seinen Taschenrechner kurz ausleihen dürfe. Erst da merkte Leon, dass sein Rucksack noch neben der Wohnungstür stand. In der ersten Stunde sollte die Mathematikprüfung stattfinden. Einen Augenblick lang wollte Leon behaupten, sein Bruder habe die Tasche versteckt. Dann erinnerte er sich daran, wie ungerecht er selbst einen falschen Vorwurf fand.",
-    "Leon erklärte Frau Keller, was geschehen war. Sie lieh ihm einen Rechner. Die übrigen Aufgaben sollte er am Nachmittag nachholen. «Ich bin froh, dass du mir die Wahrheit gesagt hast», sagte sie. «Wie könntest du dir morgen selbst helfen?»",
-    "Am Abend packte Leon sorgfältig seine Tasche. Er legte den Wohnungsschlüssel auf den Rucksack. Am nächsten Morgen griff er nach dem Schlüssel und musste lachen. Diesmal hatte er sogar Zeit, auf dem Weg zur Haltestelle die ersten Sonnenstrahlen auf den Bergen zu beobachten.",
-]
-QUESTIONS = {
-    "R2": "Weshalb liess Leon den Rucksack zu Hause? Verbinde zwei Einzelheiten aus Absatz 1.",
-    "W2": "Ersetze «sorgfältig» in Absatz 4 durch ein passendes Synonym. Schreibe den ganzen Satz.",
-    "G2": "Verbinde «Leon rennt. Er ist spät dran.» mit «weil».",
-}
-CRITERIA = {
-    "R2": [
-        "Zeitverlust erkannt",
-        "Einzelheit aus Absatz 1 belegt",
-        "Eile mit dem Vergessen verknüpft",
-    ],
-    "W2": ["Passende Bedeutung im Kontext", "Grammatisch passend eingesetzt"],
-    "G2": ["Verb am Ende des Nebensatzes", "Sätze korrekt verbunden, Komma gesetzt"],
+"""Trusted, snapshot-based content packs. Only guardians see the scoring criteria."""
+
+import json
+import re
+from pathlib import Path
+from django.core.exceptions import ImproperlyConfigured
+
+
+def load_pack(path):
+    pack = json.loads(path.read_text(encoding="utf8"))
+
+    def texts(seq):
+        return (
+            isinstance(seq, list)
+            and seq
+            and all(isinstance(x, str) and x.strip() for x in seq)
+        )
+
+    q = pack.get("questions")
+    c = pack.get("criteria")
+    if not (
+        re.fullmatch("[a-z0-9-]+", path.stem)
+        and texts([pack.get("title"), pack.get("subject"), pack.get("lang")])
+        and re.fullmatch("[a-z]{2,3}(-[A-Za-z0-9]+)*", pack["lang"])
+        and texts(pack.get("passage"))
+        and isinstance(q, dict)
+        and texts(list(q.values()))
+        and isinstance(c, dict)
+        and q.keys() == c.keys()
+        and all(re.fullmatch("[A-Z][A-Z0-9]*", k) and texts(c[k]) for k in q)
+    ):
+        raise ImproperlyConfigured(f"Invalid lesson: {path.name}")
+    pack["order"] = list(q)
+    return pack
+
+
+PACKS = {
+    p.stem: load_pack(p)
+    for p in sorted((Path(__file__).resolve().parent.parent / "lessons").glob("*.json"))
 }

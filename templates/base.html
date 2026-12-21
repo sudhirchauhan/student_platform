@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deutsch Lernatelier</title>
+<title>Lernatelier</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f9f8f3;color:#25312c;font:18px/1.55 system-ui,sans-serif}
@@ -20,8 +20,9 @@ fieldset{border:0;padding:0;margin:15px 0}legend{font-weight:bold}
 .errorlist{color:#922}
 summary{cursor:pointer}
 .lines{height:36mm;background:repeating-linear-gradient(transparent 0 8.7mm,#888 8.7mm 9mm);print-color-adjust:exact}
+.card:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-left:5px solid #759482}.card h2,section small+h2{margin:8px 0}button:hover,.action:hover{background:#234738;color:white}:focus-visible{outline:3px solid #ad5a28;outline-offset:4px}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}fieldset label{display:block;padding:6px} @media(max-width:520px){.action,section button{display:block;width:100%;text-align:center}.card form{width:100%}body{font-size:16px}}
 @page{size:A4;margin:18mm}
 @media print{body{background:white;color:black;font:12pt/1.5 Georgia}nav,.screen,button{display:none}main,section{padding:0;border:none}h1{font-size:24pt}.tasks{break-before:page}section{break-inside:avoid}}
 </style>
-<nav><a href="/"><b>Deutsch Lernatelier</b></a>{% if user.is_authenticated %}<form action="/logout/" method="post">{% csrf_token %}{{ user.username }} · <button>Abmelden</button></form>{% endif %}</nav>
+<nav><a href="/"><b>Lernatelier</b></a>{% if user.is_authenticated %}<form action="/logout/" method="post">{% csrf_token %}{{ user.username }} · <button>Abmelden</button></form>{% endif %}</nav>
 <main>{% block body %}{% endblock %}</main></html>

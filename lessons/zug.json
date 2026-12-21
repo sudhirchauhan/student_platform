@@ -1,0 +1,22 @@
+{
+  "title": "Die Reise nach Bern",
+  "subject": "Mathematik",
+  "lang": "de-CH",
+  "passage": [
+    "Der Zug fährt um 08:47 Uhr in Brig ab und erreicht Bern um 09:54 Uhr. Die Weiterfahrt ist für 10:12 Uhr geplant."
+  ],
+  "questions": {
+    "Z1": "Wie lange dauert die Fahrt? Zeige deinen Rechenweg.",
+    "Z2": "Der Zug kommt sieben Minuten zu spät an. Wie viel Zeit bleibt zum Umsteigen?"
+  },
+  "criteria": {
+    "Z1": [
+      "Stundenwechsel berücksichtigt",
+      "67 Minuten"
+    ],
+    "Z2": [
+      "Verspätung addiert",
+      "11 Minuten"
+    ]
+  }
+}

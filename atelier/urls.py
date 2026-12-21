@@ -5,8 +5,9 @@ from . import views
 urlpatterns = [
     path("login/", LoginView.as_view(template_name="login.html")),
     path("logout/", LogoutView.as_view()),
-    path("", views.home),
-    path("blatt/", views.sheet),
+    path("", views.catalogue),
+    path("lernen/<slug:key>/", views.home),
+    path("lernen/<slug:key>/blatt/", views.sheet),
     path("bild/<uuid:pk>/", views.scan),
     path("arbeit/<uuid:pk>/", views.detail),
 ]

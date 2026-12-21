@@ -1,0 +1,27 @@
+databases:
+  - name: lernatelier-db
+    plan: free
+    region: frankfurt
+    ipAllowList: []
+services:
+  - type: web
+    name: lernatelier
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: sh start.sh
+    healthCheckPath: /login/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: GUARDIAN_PASSWORD
+        generateValue: true
+      - key: LEARNER_PASSWORD
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lernatelier-db
+          property: connectionString

@@ -1,0 +1,22 @@
+{
+  "title": "Au marché",
+  "subject": "Französisch",
+  "lang": "fr-CH",
+  "passage": [
+    "Le samedi, Inès va au marché à vélo. Elle achète des poires pour sa grand-mère. Il commence à pleuvoir. Elle met les fruits dans son sac et attend sous un arbre."
+  ],
+  "questions": {
+    "A1": "Pourquoi Inès va-t-elle au marché ?",
+    "A2": "Raconte la suite en deux phrases."
+  },
+  "criteria": {
+    "A1": [
+      "Obst genannt",
+      "Grossmutter erwähnt"
+    ],
+    "A2": [
+      "Passende Fortsetzung",
+      "Zwei vollständige Sätze"
+    ]
+  }
+}

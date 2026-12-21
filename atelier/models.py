@@ -10,19 +10,22 @@ class Family(models.Model):
     learner = models.OneToOneField(
         User, on_delete=models.CASCADE, related_name="child_of"
     )
-    assigned = models.BooleanField(default=False)
+    lessons = models.JSONField(default=dict)
 
 
 class Attempt(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4)
     family = models.ForeignKey(Family, on_delete=models.CASCADE)
+    lesson = models.SlugField(default="rucksack")
     number = models.PositiveIntegerField()
     scan = models.BinaryField()
     transcript = models.JSONField(default=dict)
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=["family", "number"], name="unique_round")
+            models.UniqueConstraint(
+                fields=["family", "lesson", "number"], name="unique_round"
+            )
         ]
 
 

@@ -6,29 +6,72 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.cache import never_cache
 from .models import Family, Attempt
 from .forms import Upload, Transcript, Marking
-from .lesson import QUESTIONS, PASSAGE, CRITERIA
+from .lesson import PACKS
 
 
 def household(request):
-    return get_object_or_404(Family, Q(guardian=request.user) | Q(learner=request.user))
+    family = get_object_or_404(
+        Family, Q(guardian=request.user) | Q(learner=request.user)
+    )
+    # PostgreSQL JSONB does not preserve object key order.
+    for pack in family.lessons.values():
+        order = pack.get("order", ["R2", "W2", "G2"])
+        for name in ("questions", "criteria"):
+            pack[name] = {k: pack[name][k] for k in order}
+    return family
 
 
 @never_cache
 @login_required
 @transaction.atomic
-def home(request):
+def catalogue(request):
     family = household(request)
     parent = request.user == family.guardian
-    history = family.attempt_set.defer("scan").order_by("-number")
+    if request.method == "POST":
+        key = request.POST.get("lesson")
+        if not parent or key not in PACKS:
+            return HttpResponseForbidden()
+        family = Family.objects.select_for_update().get(pk=family.pk)
+        family.lessons.setdefault(key, PACKS[key])
+        family.save(update_fields=["lessons"])
+        return redirect("/")
+    packs = {**PACKS, **family.lessons} if parent else family.lessons
+    cards = []
+    for key, pack in packs.items():
+        latest = (
+            family.attempt_set.filter(lesson=key)
+            .defer("scan")
+            .order_by("-number")
+            .first()
+        )
+        cards.append(
+            dict(
+                key=key,
+                pack=pack,
+                assigned=key in family.lessons,
+                latest=latest,
+                reviewed=latest and latest.reviews.exists(),
+            )
+        )
+    return render(
+        request, "catalogue.html", dict(cards=cards, parent=parent, family=family)
+    )
+
+
+@never_cache
+@login_required
+@transaction.atomic
+def home(request, key):
+    family = household(request)
+    parent = request.user == family.guardian
+    if key not in family.lessons:
+        return HttpResponseForbidden()
+    history = family.attempt_set.filter(lesson=key).defer("scan").order_by("-number")
     last = history.first()
-    ready = family.assigned and (not last or last.reviews.exists())
+    ready = not last or last.reviews.exists()
     number = last.number + 1 if last else 1
     upload = Upload(initial={"number": number})
     if request.method == "POST":
-        if parent and not family.assigned:
-            family.assigned = True
-            family.save()
-            return redirect("/")
         if parent or not ready:
             return HttpResponseForbidden()
         upload = Upload(request.POST, request.FILES)
@@ -37,6 +80,7 @@ def home(request):
                 return HttpResponse(status=409)
             a, _ = Attempt.objects.get_or_create(
                 family=family,
+                lesson=key,
                 number=number,
                 defaults={"scan": upload.cleaned_data["scan"]},
             )
@@ -48,6 +92,8 @@ def home(request):
             parent=parent,
             family=family,
             history=history,
+            key=key,
+            pack=family.lessons[key],
             ready=ready,
             upload=upload,
             last=last,
@@ -57,10 +103,15 @@ def home(request):
 
 @never_cache
 @login_required
-def sheet(request):
-    if not household(request).assigned:
+def sheet(request, key):
+    pack = household(request).lessons.get(key)
+    if not pack:
         return HttpResponseForbidden()
-    return render(request, "sheet.html", dict(passage=PASSAGE, questions=QUESTIONS))
+    return render(
+        request,
+        "sheet.html",
+        dict(pack=pack, passage=pack["passage"], questions=pack["questions"]),
+    )
 
 
 @never_cache
@@ -79,15 +130,19 @@ def detail(request, pk):
     a = get_object_or_404(
         Attempt.objects.select_for_update().defer("scan"), family=family, pk=pk
     )
+    pack = family.lessons[a.lesson]
+    questions = pack["questions"]
     current = a.reviews.first()
     data = request.POST if request.method == "POST" else None
     form = None
     if parent:
         if not a.transcript:
-            form = Transcript(data)
+            form = Transcript(data, questions=questions)
         else:
             initial = {**current.marks, "feedback": current.feedback} if current else {}
-            form = Marking(data, override=bool(current), initial=initial)
+            form = Marking(
+                data, rubric=pack["criteria"], override=bool(current), initial=initial
+            )
     if data is not None:
         if not parent:
             return HttpResponseForbidden()
@@ -96,10 +151,10 @@ def detail(request, pk):
         if form.is_valid():
             values = form.cleaned_data
             if not a.transcript:
-                a.transcript = {k: values[k] for k in QUESTIONS}
+                a.transcript = {k: values[k] for k in questions}
                 a.save(update_fields=["transcript"])
             else:
-                marks = {k: sorted(set(values[k])) for k in QUESTIONS}
+                marks = {k: sorted(set(values[k])) for k in questions}
                 a.reviews.create(
                     author=request.user,
                     marks=marks,
@@ -108,12 +163,12 @@ def detail(request, pk):
                 )
             return redirect(detail, pk=pk)
     scores = (
-        {k: f"{len(current.marks[k])} / {len(v)}" for k, v in CRITERIA.items()}
+        {k: f"{len(current.marks[k])} / {len(v)}" for k, v in pack["criteria"].items()}
         if current
         else {}
     )
     return render(
         request,
         "detail.html",
-        dict(a=a, parent=parent, current=current, form=form, scores=scores),
+        dict(a=a, pack=pack, parent=parent, current=current, form=form, scores=scores),
     )

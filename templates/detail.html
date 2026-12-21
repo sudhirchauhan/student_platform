@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 {% block body %}
-<small>DER VERGESSENE RUCKSACK · VERSUCH {{ a.number }}</small>
+<small>{{ pack.title }} · VERSUCH {{ a.number }}</small>
 {% if current %}
 <h1>Verbesserungsblatt</h1>
 <section>{% for key,score in scores.items %}<b>{{ key }}</b> · {{ score }} &emsp;{% endfor %}
 {{ current.feedback|linebreaks }}
-Schreibe alle drei Antworten nochmals auf ein Blatt und gib es über den Lernstart ab.</section>
+Schreibe alle Antworten nochmals auf ein Blatt und gib es über den Lernstart ab.</section>
 <button onclick="print()">Verbesserungsblatt drucken</button>
 {% elif a.transcript %}<h1>Bewertung offen</h1>
 {% else %}<h1>Abschrift offen</h1>{% endif %}
@@ -16,9 +16,9 @@ Schreibe alle drei Antworten nochmals auf ein Blatt und gib es über den Lernsta
 <section>
 {% if current %}<details {% if form.errors %}open{% endif %}><summary>Bewertung ändern und Verlauf ansehen</summary>
 {% for review in a.reviews.all %}<p>{{ review.created }} · {{ review.author }} · {{ review.feedback }} {{ review.reason }}</p>{% endfor %}{% endif %}
-{% if a.transcript %}<p>Pro erfülltem Kriterium einen Punkt vergeben. Bei R2 nur den Inhalt bewerten. Sprachliche Hinweise getrennt festhalten.</p>{% else %}<p>Übertrage auch Fehler genau. Bei unleserlichen Stellen zuerst nachfragen.</p>{% endif %}
+{% if a.transcript %}<p>Pro erfülltem Kriterium einen Punkt vergeben. Sprachliche Hinweise getrennt festhalten.</p>{% else %}<p>Übertrage auch Fehler genau. Bei unleserlichen Stellen zuerst nachfragen.</p>{% endif %}
 <form method="post">{% csrf_token %}<input type="hidden" name="stage" value="{% if a.transcript %}mark{% else %}confirm{% endif %}">{{ form.as_div }}<button>{% if a.transcript %}Bewertung speichern{% else %}Abschrift bestätigen{% endif %}</button></form>
 {% if current %}</details>{% endif %}
 </section>{% endif %}
-<p><a href="/">Zur Übersicht</a></p></div>
+<p><a href="/lernen/{{ a.lesson }}/">Zur Lektion</a></p></div>
 {% endblock %}

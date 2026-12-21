@@ -1,7 +1,6 @@
 from io import BytesIO
 from PIL import Image, ImageOps
 from django import forms
-from .lesson import QUESTIONS, CRITERIA
 
 
 class Upload(forms.Form):
@@ -32,9 +31,9 @@ class Upload(forms.Form):
 
 
 class Transcript(forms.Form):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, questions, **kwargs):
         super().__init__(*args, **kwargs)
-        for key, prompt in QUESTIONS.items():
+        for key, prompt in questions.items():
             self.fields[key] = forms.CharField(
                 label=f"{key} · {prompt}",
                 strip=False,
@@ -47,9 +46,9 @@ class Transcript(forms.Form):
 
 
 class Marking(forms.Form):
-    def __init__(self, *args, override=False, **kwargs):
+    def __init__(self, *args, rubric, override=False, **kwargs):
         super().__init__(*args, **kwargs)
-        for key, criteria in CRITERIA.items():
+        for key, criteria in rubric.items():
             self.fields[key] = forms.MultipleChoiceField(
                 label=key,
                 choices=list(enumerate(criteria)),
