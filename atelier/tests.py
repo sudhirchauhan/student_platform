@@ -178,3 +178,33 @@ class BootstrapTests(TestCase):
             for prompt in pack["questions"].values():
                 self.assertContains(page, prompt)
             self.assertNotContains(page, next(iter(pack["criteria"].values()))[0])
+
+    def test_lesson_pdf(self):
+        import pypdfium2 as pdf
+
+        family = Family.objects.create(
+            guardian=User.objects.create_user("adult"),
+            learner=User.objects.create_user("reader"),
+        )
+        self.client.force_login(family.learner)
+        self.assertEqual(
+            self.client.get("/lernen/rucksack/lektion.pdf").status_code, 403
+        )
+        from .lesson import PACKS
+
+        from copy import deepcopy
+
+        family.lessons = deepcopy(PACKS)
+        for lesson in family.lessons.values():
+            for criteria in lesson["criteria"].values():
+                criteria.insert(0, "PRIVATE_SENTINEL")
+        family.save()
+        for key, pack in PACKS.items():
+            response = self.client.get(f"/lernen/{key}/lektion.pdf")
+            self.assertEqual(response["Content-Type"], "application/pdf")
+            with pdf.PdfDocument(response.content) as doc:
+                self.assertGreaterEqual(len(doc), 2)
+                text = " ".join(page.get_textpage().get_text_bounded() for page in doc)
+                for code in pack["questions"]:
+                    self.assertIn(code, text)
+                    self.assertNotIn("PRIVATE_SENTINEL", text)

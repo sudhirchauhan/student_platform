@@ -189,3 +189,18 @@ def detail(request, pk):
         "detail.html",
         dict(a=a, pack=pack, parent=parent, current=current, form=form, scores=scores),
     )
+
+
+@never_cache
+@login_required
+def lesson_pdf(request, key):
+    from .worksheet import printable
+
+    pack = household(request).lessons.get(key)
+    if not pack:
+        return HttpResponseForbidden()
+    return HttpResponse(
+        printable(pack),
+        content_type="application/pdf",
+        headers={"Content-Disposition": f'inline; filename="{key}.pdf"'},
+    )

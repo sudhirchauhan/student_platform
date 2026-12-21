@@ -1,17 +1,30 @@
 {% extends 'base.html' %}
 {% block title %}{{ pack.title }} · Lernatelier{% endblock %}
 {% block body %}
-<a class="back" href="/">← Lektionen</a>
-<div class="heading"><div><small>{{ pack.subject }} · {{ pack.questions|length }} Aufgaben</small>
-<h1 lang="{{ pack.lang }}" dir="auto">{{ pack.title }}</h1></div>
-<a class="action outline" href="blatt/">Druckansicht ↗</a></div>
-<div class="split lesson" {% if last %}data-active="side"{% endif %}>
-<section class="paper">
-<h2>Lesetext</h2>
-{% for paragraph in pack.passage %}<p lang="{{ pack.lang }}" dir="auto"><b>{{ forloop.counter }}</b> &nbsp;{{ paragraph }}</p>{% endfor %}
-<h2>Aufgaben</h2>
-{% for id,prompt in pack.questions.items %}<p lang="{{ pack.lang }}" dir="auto"><b>{{ id }}</b> &nbsp;{{ prompt }}</p>{% endfor %}
-</section>
+<link rel="stylesheet" href="/assets/reader.css">
+<div class="reader">
+<div class="bar">
+<a href="/" aria-label="Zurück zu den Lektionen">‹ <span>Lektionen</span></a>
+<div class="modes" aria-label="Ansicht">
+<a href="#text">Lesetext</a><a href="#aufgaben">Aufgaben</a><a href="#pdf">PDF</a>
+<a href="#abgabe">{% if last and ready %}Rückmeldung{% else %}Abgabe{% endif %}</a>
+</div>
+<button onclick="window.print()" aria-label="Ganze Lektion drucken">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h2"/></svg>Drucken</button>
+</div>
+<div class="book">
+<article id="text" lang="{{ pack.lang }}">
+<small>{{ pack.subject }} &nbsp; / &nbsp; Lesetext</small>
+<h1 dir="auto">{{ pack.title }}</h1>
+{% for p in pack.passage %}<p dir="auto"><b>{{ forloop.counter }}</b>{{ p }}</p>{% endfor %}
+</article>
+<article id="aufgaben" lang="{{ pack.lang }}">
+<small>{{ pack.subject }} &nbsp; / &nbsp; Aufgaben</small>
+<h2 dir="auto">{{ pack.title }}</h2>
+{% for id,prompt in pack.questions.items %}<div class="exercise"><p dir="auto"><b>{{ id }}</b>{{ prompt }}</p><div class="lines"><i></i><i></i><i></i><i></i></div></div>{% endfor %}
+</article>
+<div id="pdf" hidden><p role="status"></p></div>
+<div id="abgabe"><h2>{{ pack.title }}</h2>
 <div class="side">
 {% if last %}
 <section><small>Versuch {{ last.number }}</small>
@@ -30,5 +43,15 @@
 <label for="id_ocr">{{ upload.ocr.help_text }}</label>{{ upload.ocr }}{{ upload.ocr.errors }}</details>
 <p role="status" id="notice"></p><button type="submit">Arbeit senden →</button></form></section>
 {% endif %}
-</div></div>
+</div></div></div>
+<div class="controls">
+<button id="smaller" class="quiet" aria-label="Verkleinern">A−</button>
+<button id="larger" class="quiet" aria-label="Vergrössern">A+</button>
+<button id="previous" class="outline" aria-label="Vorherige Seite">‹</button>
+<span aria-live="polite" id="position"></span>
+<button id="forward" class="outline" aria-label="Nächste Seite">›</button>
+<a href="lektion.pdf" download aria-label="PDF herunterladen">PDF ↓</a>
+</div>
+</div>
+<script type="module" src="/assets/reader.mjs"></script>
 {% endblock %}

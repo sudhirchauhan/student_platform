@@ -21,7 +21,7 @@
 <span class="badge {% if card.latest and not card.reviewed %}amber{% endif %}">{% if card.reviewed %}Bewertet{% elif card.latest %}In Prüfung{% elif card.assigned %}Bereit{% else %}Nicht zugewiesen{% endif %}</span></div>
 {% if not card.assigned %}<form method="post">{% csrf_token %}<button class="outline" name="lesson" value="{{ card.key }}">+ Zuweisen</button></form>
 {% elif card.latest and not card.reviewed and parent %}<a class="action" href="/arbeit/{{ card.latest.pk }}/">Arbeit prüfen →</a>
-{% else %}<a class="action" href="/lernen/{{ card.key }}/">{% if card.reviewed %}Zur Rückmeldung{% elif card.latest %}Zur Abgabe{% else %}Lektion öffnen{% endif %} →</a>{% endif %}
+{% else %}<a class="action" href="/lernen/{{ card.key }}/{% if card.latest %}#abgabe{% endif %}">{% if card.reviewed %}Zur Rückmeldung{% elif card.latest %}Zur Abgabe{% else %}Lektion öffnen{% endif %} →</a>{% endif %}
 </section>
 {% empty %}<section>Hier erscheinen deine Lektionen, sobald sie dir zugewiesen werden.</section>{% endfor %}</div>
 {% if cards %}
