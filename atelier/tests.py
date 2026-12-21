@@ -113,6 +113,17 @@ class LessonTests(TestCase):
             self.client.post("/", {"lesson": "rucksack"})
             self.client.force_login(self.second)
             url = self.client.post("/lernen/rucksack/", {"number": 1, "scan": scan}).url
+        endpoint = url.replace("/arbeit/", "/bild/")
+        response = self.client.get(endpoint)
+        self.assertEqual(response["Content-Type"], "application/pdf")
+        self.assertIn("no-store", response["Cache-Control"])
+        self.assertEqual(
+            response.content,
+            (Path(__file__).parent / "fixtures/answers.pdf").read_bytes(),
+        )
+        self.client.force_login(self.parent)
+        self.assertEqual(self.client.get(endpoint).status_code, 404)
+        self.client.force_login(self.second)
         self.assertNotContains(self.client.get(url), "gewissenhaft")
         self.client.force_login(self.other)
         response = self.client.get(url)

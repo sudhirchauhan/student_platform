@@ -11,26 +11,10 @@
 <p>{{ pack.questions|length }} Aufgaben · A4</p>
 <a class="action" href="blatt/">Zum Druckblatt</a></section>
 {% if not parent and ready %}
-<section><small>02 · FOTO</small><h2>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</h2>
-<p>Lade einen Scan oder ein Foto des Antwortblatts hoch. Prüfe vor dem Senden, ob alles gut lesbar ist.</p>
+<section><small>02 · PDF ODER FOTO</small><h2>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</h2>
+<p>Lade ein PDF mit bis zu 12 Seiten, einen Scan oder ein Foto des Antwortblatts hoch. Prüfe vor dem Senden, ob alles gut lesbar ist.</p>
 <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ upload.as_p }}
-<img hidden id="preview" alt="Vorschau des Antwortblatts">
-<p role="status" id="notice"></p><button>Arbeit senden</button></form></section>
-<script>
-const input = document.querySelector('[name=scan]');
-const preview = document.querySelector('#preview');
-input.onchange = () => {
-  URL.revokeObjectURL(preview.src);
-  const file = input.files[0];
-  preview.hidden = !file || file.type === "application/pdf";
-  if (!preview.hidden) preview.src = URL.createObjectURL(file);
-  input.setCustomValidity(file?.size > 8000000 ? 'Bitte ein kleinere Datei wählen.' : '');
-  document.querySelector('#notice').textContent = input.validationMessage;
-};
-input.form.onsubmit = () => {
-  input.form.querySelector('button').disabled = true;
-  document.querySelector('#notice').textContent = 'Arbeit wird gesendet …';
-};
-</script>
+{% include "viewer.html" %}
+<p role="status" id="notice"></p><button type="submit">Arbeit senden</button></form></section>
 {% endif %}
 {% endblock %}

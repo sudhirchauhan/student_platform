@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -110,3 +111,6 @@ def test_banner(request):
 
 
 TEMPLATES[0]["OPTIONS"]["context_processors"].append("atelier.settings.test_banner")
+
+STATIC_ROOT = BASE_DIR / "public"
+STATIC_URL = "/assets/"

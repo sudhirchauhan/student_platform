@@ -30,7 +30,7 @@ python manage.py family
 python manage.py runserver
 ```
 
-Create one guardian and one learner with the interactive family command. Visit http://127.0.0.1:8000/ as the guardian to assign the lesson. Use another browser profile for the learner. Print the two A4 pages, then upload a single-page searchable PDF, JPEG or PNG containing all answers. The guardian confirms a literal transcript and checks criteria. The learner can print feedback and submit a new attempt. Changes to marks require a reason.
+Create one guardian and one learner with the interactive family command. Visit http://127.0.0.1:8000/ as the guardian to assign the lesson. Use another browser profile for the learner. Print the two A4 pages, then upload a searchable PDF, JPEG or PNG containing all answers. The guardian confirms a literal transcript and checks criteria. The learner can print feedback and submit a new attempt. Changes to marks require a reason.
 
 Run `python manage.py test` in the same shell. In a new shell activate the environment and set the secret again. Rotating it invalidates sessions. The local SQLite database contains private images and answers. Keep it out of Git. This prototype has no automatic deletion, provider integration, offline sync or production deployment configuration. Guardians confirm transcripts and make all scoring decisions.
 
@@ -51,6 +51,10 @@ Keep this repository restricted to project reviewers if scoring keys must remain
 
 ## Testing supplied OCR
 
-Use [the synthetic PDF](atelier/fixtures/answers.pdf) with the German lesson. The app reads a supplied PDF text layer or accepts pasted OCR alongside the scan. Pasted text takes precedence. No OCR service is called. Label each answer on a new line with the worksheet ID followed by a colon. Repeated or missing labels require manual entry. Guardians compare the original extracted text with the rendered page and confirm the answers before grading.
+Use [the synthetic PDF](atelier/fixtures/answers.pdf) with the German lesson. The app reads a supplied PDF text layer or accepts pasted OCR alongside the scan. Pasted text takes precedence. No OCR service is called. Label each answer on a new line with the worksheet ID followed by a colon. Repeated or missing labels require manual entry. Guardians compare the original extracted text with the rendered pages and confirm the answers before grading.
 
 The free Render test service uses temporary SQLite storage because the workspace already uses its free PostgreSQL allowance. Use synthetic data only. The service can lose all work on restart. The separate Blueprint above describes a PostgreSQL deployment.
+
+### PDF viewer
+
+The learner preview and household review use locally served Mozilla PDF.js (pdfjs-dist 5.4.624, Apache 2.0, files and licenses under public/pdfjs). Upload up to 12 pages and 8 MB. Use the arrows to navigate, + and − to zoom, and ↻ to rotate the view. The viewer keeps the original PDF unchanged. PDFs from before this update only have a JPEG preview stored. New PDFs retain all pages and any embedded metadata, so use synthetic samples. PDFium still extracts the text layer server-side.

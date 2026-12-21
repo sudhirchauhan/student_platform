@@ -121,7 +121,13 @@ def sheet(request, key):
 @login_required
 def scan(request, pk):
     a = get_object_or_404(Attempt, pk=pk, family=household(request))
-    return HttpResponse(bytes(a.scan), content_type="image/jpeg")
+    data = bytes(a.scan)
+    if data.startswith(b"%PDF-"):
+        response = HttpResponse(data, content_type="application/pdf")
+        response["Content-Disposition"] = 'attachment; filename="Antwortblatt.pdf"'
+        response["Content-Security-Policy"] = "sandbox"
+        return response
+    return HttpResponse(data, content_type="image/jpeg")
 
 
 @never_cache

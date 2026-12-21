@@ -40,25 +40,22 @@ class Upload(forms.Form):
         try:
             if f.read(5) == b"%PDF-":
                 f.seek(0)
-                with pdf.PdfDocument(f.read()) as doc:
-                    if len(doc) != 1:
-                        raise forms.ValidationError(
-                            "Bitte nur eine Antwortseite einreichen."
+                original = f.read()
+                with pdf.PdfDocument(original) as doc:
+                    if not 1 <= len(doc) <= 12:
+                        raise forms.ValidationError("Bitte 1 bis 12 Seiten einreichen.")
+                    pages = []
+                    for page in doc:
+                        w, h = page.get_size()
+                        if min(w, h) < 1 or max(w, h) > 10000:
+                            raise forms.ValidationError("Ungültiges Seitenformat.")
+                        pages.append(
+                            page.get_textpage().get_text_bounded().replace("\x00", "")
                         )
-                    page = doc[0]
-                    w, h = page.get_size()
-                    if min(w, h) < 1 or max(w, h) > 10000:
-                        raise forms.ValidationError("Ungültiges Seitenformat.")
-                    self.embedded = (
-                        page.get_textpage().get_text_bounded().replace("\x00", "")
-                    )
-                    if len(self.embedded) > 20000:
-                        raise forms.ValidationError("Zu viel Text auf der Seite.")
-                    image = (
-                        page.render(scale=min(3, 3000 / max(w, h)))
-                        .to_pil()
-                        .convert("RGB")
-                    )
+                        if sum(map(len, pages)) + len(pages) - 1 > 20000:
+                            raise forms.ValidationError("Zu viel Text im Dokument.")
+                    self.embedded = "\n".join(pages)
+                return original
             else:
                 f.seek(0)
                 source = Image.open(f, formats=["JPEG", "PNG"])

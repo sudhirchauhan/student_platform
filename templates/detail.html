@@ -11,7 +11,8 @@ Schreibe alle Antworten nochmals auf ein Blatt und gib es über den Lernstart ab
 {% else %}<h1>Abschrift offen</h1>{% endif %}
 {% if a.transcript %}<section><h2>Deine Antworten</h2>{% for k,t in a.transcript.items %}<b>{{ k }}</b>{{ t|linebreaks }}{% endfor %}</section>{% endif %}
 <div class="screen">
-<details {% if not a.transcript %}open{% endif %}><summary>Antwortblatt ansehen</summary><img src="/bild/{{ a.pk }}/" alt="Eingereichtes Antwortblatt"></details>
+<details {% if not a.transcript %}open{% endif %}><summary>Antwortblatt ansehen</summary>{% include "viewer.html" %}</details>
+
 {% if parent %}
 {% if a.ocr %}<details {% if not a.transcript %}open{% endif %}><summary>OCR-Original · ungeprüft</summary><section dir="auto">{{ a.ocr|linebreaksbr }}</section></details>{% endif %}
 <section>

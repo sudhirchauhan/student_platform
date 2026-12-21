@@ -8,3 +8,4 @@ packaging==26.4
 psycopg==3.3.10
 psycopg-binary==3.3.10
 pypdfium2==5.15.2
+whitenoise==6.12.0
