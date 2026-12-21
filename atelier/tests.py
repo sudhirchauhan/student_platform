@@ -142,6 +142,50 @@ class LessonTests(TestCase):
         self.assertContains(self.client.get(url), "2 / 2")
         self.assertFalse(Attempt.objects.get(lesson="rucksack").reviews.exists())
 
+    def test_searchable_pdf(self):
+        from pathlib import Path
+
+        self.client.force_login(self.parent)
+        self.client.post("/", {"lesson": "zug"})
+        self.client.force_login(self.child)
+        with (Path(__file__).parent / "fixtures/answers.pdf").open("rb") as scan:
+            # A second household starts the German assignment independently.
+            self.client.force_login(self.other)
+            self.client.post("/", {"lesson": "rucksack"})
+            self.client.force_login(self.second)
+            url = self.client.post("/lernen/rucksack/", {"number": 1, "scan": scan}).url
+        endpoint = url.replace("/arbeit/", "/bild/")
+        response = self.client.get(endpoint)
+        self.assertEqual(response["Content-Type"], "application/pdf")
+        self.assertIn("no-store", response["Cache-Control"])
+        self.assertEqual(
+            response.content,
+            (Path(__file__).parent / "fixtures/answers.pdf").read_bytes(),
+        )
+        self.client.force_login(self.parent)
+        self.assertEqual(self.client.get(endpoint).status_code, 404)
+        self.client.force_login(self.second)
+        self.assertNotContains(self.client.get(url), "gewissenhaft")
+        self.client.force_login(self.other)
+        response = self.client.get(url)
+        self.assertEqual(response.context["form"].initial["W2"], "gewissenhaft")
+        self.assertContains(response, "OCR-Original")
+        self.assertFalse(response.context["a"].transcript)
+        self.client.post(
+            url, dict(stage="confirm", confirm="on", R2="Leon", W2="anders", G2="Satz")
+        )
+        a = response.context["a"]
+        a.refresh_from_db()
+        self.assertIn("gewissenhaft", a.ocr)
+        self.assertEqual(a.transcript["W2"], "anders")
+
+    def test_ambiguous_ocr(self):
+        from .forms import suggestions
+
+        self.assertEqual(
+            suggestions("R2: eins\nR2: zwei\nG2: drei", ["R2", "G2"]), {"G2": "drei"}
+        )
+
 
 class BootstrapTests(TestCase):
     def test_bootstrap(self):
@@ -155,3 +199,157 @@ class BootstrapTests(TestCase):
             call_command("bootstrap_family")
         self.assertEqual(Family.objects.count(), 1)
         self.assertTrue(self.client.login(username="kind", password="b" * 20))
+
+    def test_os1_test_assignments(self):
+        from unittest.mock import patch
+        from django.core.management import call_command
+
+        with patch.dict(
+            "os.environ",
+            TEST_INSTANCE="1",
+            GUARDIAN_PASSWORD="g" * 20,
+            LEARNER_PASSWORD="l" * 20,
+        ):
+            call_command("bootstrap_family")
+        family = Family.objects.get()
+        self.client.force_login(family.learner)
+        self.assertCountEqual(
+            list(family.lessons),
+            ["u01-l01", "u01-l02", "u01-l03", "rucksack", "os1-02", "os1-03"],
+        )
+        for key, pack in family.lessons.items():
+            page = self.client.get(f"/lernen/{key}/blatt/")
+            for prompt in pack["questions"].values():
+                self.assertContains(page, prompt)
+            if "points" in pack:
+                self.assertEqual(len(pack["questions"]), 24)
+                self.assertContains(
+                    self.client.get(f"/lernen/{key}/"), "Sprachwerkstatt"
+                )
+            else:
+                self.assertNotContains(page, next(iter(pack["criteria"].values()))[0])
+
+    def test_lesson_pdf(self):
+        import pypdfium2 as pdf
+
+        family = Family.objects.create(
+            guardian=User.objects.create_user("adult"),
+            learner=User.objects.create_user("reader"),
+        )
+        self.client.force_login(family.learner)
+        self.assertEqual(
+            self.client.get("/lernen/rucksack/lektion.pdf").status_code, 403
+        )
+        from .lesson import PACKS
+
+        from copy import deepcopy
+
+        family.lessons = deepcopy(PACKS)
+        for lesson in family.lessons.values():
+            for criteria in lesson.get("criteria", {}).values():
+                criteria.insert(0, "PRIVATE_SENTINEL")
+        family.save()
+        for key, pack in PACKS.items():
+            response = self.client.get(f"/lernen/{key}/lektion.pdf")
+            self.assertEqual(response["Content-Type"], "application/pdf")
+            with pdf.PdfDocument(response.content) as doc:
+                if "points" in pack:
+                    self.assertEqual(len(doc), 12)
+                self.assertGreaterEqual(len(doc), 2)
+                text = " ".join(page.get_textpage().get_text_bounded() for page in doc)
+                for code in pack["questions"]:
+                    self.assertIn(code, text)
+                    self.assertNotIn("PRIVATE_SENTINEL", text)
+
+    def test_academy_manual_scores(self):
+        from .lesson import ACADEMY
+
+        pack = ACADEMY["u01-l01"]
+        family = Family.objects.create(
+            guardian=User.objects.create_user("grader"),
+            learner=User.objects.create_user("writer"),
+            lessons=ACADEMY,
+        )
+        attempt = Attempt.objects.create(
+            family=family,
+            number=1,
+            lesson="u01-l01",
+            scan=b"",
+            transcript={k: "Beispiel" for k in pack["order"]},
+        )
+        url = f"/arbeit/{attempt.pk}/"
+        self.client.force_login(family.guardian)
+        data = dict(pack["points"], stage="mark", feedback="Gut")
+        self.client.post(url, {**data, "U01-L01-R01": 4})
+        self.assertFalse(attempt.reviews.exists())
+        self.assertRedirects(self.client.post(url, data), url)
+        self.client.force_login(family.learner)
+        self.assertContains(self.client.get(url), "3 / 3")
+
+    def test_parent_language(self):
+        family = Family.objects.create(
+            guardian=User.objects.create_user("guardian"),
+            learner=User.objects.create_user("pupil"),
+        )
+        self.client.force_login(family.guardian)
+        self.assertContains(self.client.get("/"), "English")
+        self.assertRedirects(self.client.post("/sprache/", {"language": "en"}), "/")
+        self.client.post("/", {"lesson": "rucksack"})
+        self.client.logout()
+        self.client.force_login(family.guardian)
+        self.assertContains(self.client.get("/"), "Open lesson")
+        self.assertContains(self.client.get("/lernen/rucksack/"), "Print entire lesson")
+        self.assertContains(self.client.get("/lernen/rucksack/"), "Um halb sieben")
+        self.client.force_login(family.learner)
+        self.assertEqual(
+            self.client.post("/sprache/", {"language": "en"}).status_code, 403
+        )
+        self.assertContains(self.client.get("/"), "Meine Lektionen")
+
+    def test_private_guide(self):
+        from unittest.mock import patch
+        from .lesson import ACADEMY
+        import base64
+
+        key = "u01-l01"
+        family = Family.objects.create(
+            guardian=User.objects.create_user("ga"),
+            learner=User.objects.create_user("la"),
+            lessons=ACADEMY,
+        )
+        other = Family.objects.create(
+            guardian=User.objects.create_user("gb"),
+            learner=User.objects.create_user("lb"),
+        )
+        url = f"/lernen/{key}/parent.pdf"
+        a = Attempt.objects.create(
+            family=family,
+            lesson=key,
+            number=1,
+            scan=b"",
+            transcript={code: "<b>Answer</b>" for code in ACADEMY[key]["order"]},
+        )
+        path = f"/arbeit/{a.pk}/"
+        self.assertEqual(self.client.get(url).status_code, 302)
+        self.client.force_login(family.learner)
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertNotContains(self.client.get(path), "parent.pdf")
+        self.client.force_login(other.guardian)
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.client.force_login(family.guardian)
+        with patch.dict("os.environ", PARENT_GUIDE_KEY=""):
+            self.assertEqual(self.client.get(url).status_code, 404)
+        fake = {
+            "pdf": base64.b64encode(b"private"),
+            "notes": {
+                code: {"prompt": "Prompt", "mark": "PRIVATE_ANCHOR"}
+                for code in ACADEMY[key]["order"]
+            },
+        }
+        with patch("atelier.views.guardian_guide", return_value=fake):
+            r = self.client.get(url)
+            self.assertEqual(r.content, b"private")
+            self.assertIn("no-store", r["Cache-Control"])
+            r = self.client.get(path)
+            self.assertContains(r, "PRIVATE_ANCHOR", count=24)
+            self.assertContains(r, "&lt;b&gt;Answer&lt;/b&gt;")

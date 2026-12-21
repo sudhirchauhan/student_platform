@@ -10,6 +10,9 @@ class Family(models.Model):
     learner = models.OneToOneField(
         User, on_delete=models.CASCADE, related_name="child_of"
     )
+    menu_language = models.CharField(
+        max_length=2, choices=[("de", "Deutsch"), ("en", "English")], default="de"
+    )
     lessons = models.JSONField(default=dict)
 
 
@@ -19,6 +22,7 @@ class Attempt(models.Model):
     lesson = models.SlugField(default="rucksack")
     number = models.PositiveIntegerField()
     scan = models.BinaryField()
+    ocr = models.TextField(blank=True, default="")
     typed = models.JSONField(default=dict)
     transcript = models.JSONField(default=dict)
 

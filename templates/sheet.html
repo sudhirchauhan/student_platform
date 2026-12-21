@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% block body %}
-<button onclick="print()">Drucken oder als PDF speichern</button>
-<p><small>{{ pack.subject }} · LESETEXT</small></p>
+<a class="back screen" href="../">← {% translate 'Zur Lektion' %}</a> <button onclick="print()">{% translate 'Drucken oder als PDF speichern' %}</button>
+<section class="paper"><p><small>{{ pack.subject }} · LESETEXT</small></p>
 <h1 lang="{{ pack.lang }}">{{ pack.title }}</h1>
 {% for p in passage %}<p lang="{{ pack.lang }}" dir="auto"><b>{{ forloop.counter }}</b> &nbsp; {{ p }}</p>{% endfor %}
 <div class="tasks"><small>{{ pack.subject }} · ANTWORTBLATT</small>
 <h2 lang="{{ pack.lang }}" dir="auto">{{ pack.title }}</h2>
 {% for key,q in questions.items %}<p lang="{{ pack.lang }}" dir="auto"><b>{{ key }}</b> · {{ q }}</p><div class="lines"></div>{% endfor %}</div>
-{% endblock %}
+</section>{% endblock %}

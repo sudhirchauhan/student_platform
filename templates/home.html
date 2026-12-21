@@ -1,45 +1,80 @@
 {% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{{ pack.title }} · Lernatelier{% endblock %}
 {% block body %}
-<p><a href="/">← Alle Lektionen</a></p>
-<small>{{ pack.subject }} · {{ pack.lang }}</small>
-<h1 lang="{{ pack.lang }}" dir="auto">{{ pack.title }}</h1>
+<link rel="stylesheet" href="/assets/reader.css">
+<div class="reader">
+<div class="bar">
+<a href="/" aria-label="{% translate 'Zurück zu den Lektionen' %}">‹ <span>{% translate 'Lektionen' %}</span></a>
+{% if has_guide %}<a class="guide" href="/lernen/{{ key }}/parent.pdf" target="_blank" rel="noopener">{% if lang == 'en' %}Parent guide{% else %}Elternleitfaden{% endif %} · PDF (EN) ↗</a>{% endif %}
+<div class="modes" aria-label="{% translate 'Ansicht' %}">
+<a href="#text">{% translate 'Lesetext' %}</a><a href="#aufgaben">{% translate 'Aufgaben' %}</a><a href="#pdf">PDF</a>
+<a href="#abgabe">{% if last and ready %}{% translate 'Rückmeldung' %}{% else %}{% translate 'Abgabe' %}{% endif %}</a>
+</div>
+<button {% if pack.sessions %}id="print-pack"{% else %}onclick="window.print()"{% endif %} aria-label="{% translate 'Ganze Lektion drucken' %}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h2"/></svg>{% translate 'Drucken' %}</button>
+</div>
+<div class="book">
+<article id="text" lang="{{ pack.lang }}">
+<small>{{ pack.subject }} &nbsp; / &nbsp; {% translate 'Lesetext' %}</small>
+<h1 dir="auto">{{ pack.title }}</h1>
+{% for p in pack.passage %}<p dir="auto"><b>{{ forloop.counter }}</b>{{ p }}</p>{% endfor %}
+</article>
+<article id="aufgaben" lang="{{ pack.lang }}">
+<small>{{ pack.subject }} &nbsp; / &nbsp; {% translate 'Aufgaben' %}</small>
+<h2 dir="auto">{{ pack.title }}</h2>
+{% if pack.sessions %}
+{% for session in pack.sessions %}
+{% if forloop.counter == 3 %}<p><b>Wortschatz</b>{{ pack.vocabulary|join:", " }}</p>{% endif %}
+{% if forloop.counter == 4 %}<h3>Sprachwerkstatt</h3>
+{% for note in pack.notes %}<p><b>{{ note.title }}</b>{{ note.text }}</p>{% endfor %}{% endif %}
+<h3>{{ forloop.counter }} · {{ session.title }}</h3>
+{% for item in session.items %}<div class="exercise"><p><b>{{ item.id }} · {{ item.points }} P.</b>{{ item.prompt_de }}</p></div>{% endfor %}
+{% endfor %}
+{% else %}
+{% for id,prompt in pack.questions.items %}<div class="exercise"><p dir="auto"><b>{{ id }}</b>{{ prompt }}</p><div class="lines"><i></i><i></i><i></i><i></i></div></div>{% endfor %}
+{% endif %}
+</article>
+<div id="pdf" hidden><p role="status"></p></div>
+<div id="abgabe"><h2>{{ pack.title }}</h2>
+<div class="side">
 {% if last %}
-<section><h2>{% if ready %}Rückmeldung{% elif parent %}Arbeit prüfen{% else %}Arbeit eingereicht{% endif %}</h2>
-{% for a in history %}<p><a href="/arbeit/{{ a.pk }}/">Versuch {{ a.number }} · {% if a.reviews.exists %}Rückmeldung lesen{% elif a.transcript %}Bewertung offen{% else %}Abschrift offen{% endif %}</a></p>{% endfor %}
-</section>{% endif %}
-<section><small>01 · AUF PAPIER</small><h2>Lernblätter</h2>
-<p>{{ pack.questions|length }} Aufgaben · A4</p>
-<a class="action" href="blatt/">Zum Druckblatt</a></section>
+<section><small>{% translate 'Versuch' %} {{ last.number }}</small>
+{% if ready %}<h2>{% translate 'Rückmeldung' %}</h2>{{ last.reviews.first.feedback|linebreaks }}
+{% elif parent %}<h2>{% translate 'Arbeit prüfen' %}</h2>{% else %}<h2>Arbeit eingereicht</h2><p>Deine {% translate 'Rückmeldung' %} erscheint hier, sobald die Arbeit geprüft ist.</p>{% endif %}
+<a class="action" href="/arbeit/{{ last.pk }}/">{% if ready %}{% translate 'Bewertung ansehen' %}{% elif parent %}{% translate 'Jetzt prüfen' %}{% else %}{% translate 'Abgabe' %} ansehen{% endif %} →</a>
+{% if last.number > 1 %}<details><summary>{% translate 'Frühere Versuche' %}</summary>{% for a in history %}{% if not forloop.first %}<p><a href="/arbeit/{{ a.pk }}/">{% translate 'Versuch' %} {{ a.number }}</a></p>{% endif %}{% endfor %}</details>{% endif %}
+</section>{% elif parent %}<section><small>{% translate 'Zugewiesen' %}</small><h2>{% translate 'Warten auf die Abgabe' %}</h2><p>{% translate 'Sobald' %} {{ family.learner.username }} {% translate 'die Arbeit hochlädt, kannst du sie hier prüfen.' %}</p></section>{% endif %}
 {% if not parent and ready %}
-<small>02 · ABGABE</small>
-<h2>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</h2>
-<form id="submission" method="post" enctype="multipart/form-data">
-{% csrf_token %}{{ upload.number }}{{ upload.number.errors }}{{ upload.non_field_errors }}
-<section><h2>Antwortblatt</h2>
-<p>Du kannst ein Foto hochladen, Antworten tippen oder beides kombinieren. Getippte Antworten haben Vorrang. Prüfe, ob alle übrigen Antworten auf dem Foto lesbar sind.</p>
-{{ upload.scan.as_field_group }}
-<img hidden id="preview" alt="Vorschau des Antwortblatts"></section>
-<section><small>OPTIONAL MIT FOTO</small><h2>Antworten tippen</h2>
-{% for field in upload.visible_fields %}{% if field.name != 'scan' %}{{ field.as_field_group }}{% endif %}{% endfor %}
+<section id="submit"><h2>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</h2>
+<p>Du kannst eine Datei hochladen, Antworten tippen oder beides kombinieren. Getippte Antworten haben Vorrang.</p>
+<form id="submission" method="post" enctype="multipart/form-data">{% csrf_token %}{{ upload.number }}{{ upload.number.errors }}{{ upload.non_field_errors }}
+<label class="drop" for="id_scan"><strong>↑ &nbsp; Datei auswählen</strong><span>PDF bis 12 Seiten, JPEG oder PNG · bis 8 MB</span>{{ upload.scan }}</label>
+{{ upload.scan.errors }}
+{% include "viewer.html" %}
+<details {% if upload.ocr.errors or upload.ocr.value %}open{% endif %}><summary>OCR-Text ergänzen (optional)</summary>
+<label for="id_ocr">{{ upload.ocr.help_text }}</label>{{ upload.ocr }}{{ upload.ocr.errors }}</details>
+<h2>Antworten tippen</h2>
+{% for field in upload.visible_fields %}{% if field.name != 'scan' and field.name != 'ocr' %}{{ field.as_field_group }}{% endif %}{% endfor %}
 <label><input type="checkbox" id="remember" autocomplete="off"> Textentwurf auf diesem Gerät speichern</label>
-<p>Nur auf einem privaten Gerät verwenden. Fotos musst du erneut auswählen. Abwählen löscht den gespeicherten Text.</p>
+<p>Nur auf einem privaten Gerät verwenden. Dateien musst du erneut auswählen. Abwählen löscht den gespeicherten Text.</p>
 <p id="coverage" aria-live="polite"></p>
-<p role="status" id="notice"></p><button>Arbeit senden</button></section></form>
+<p role="status" id="notice"></p><button type="submit">Arbeit senden →</button></form></section>
 <script>
 const form = document.querySelector('#submission');
 const input = form.elements.scan;
-const preview = document.querySelector('#preview');
+
 const notice = document.querySelector('#notice');
 const remember = document.querySelector('#remember');
 const coverage = document.querySelector('#coverage');
-const fields = [...form.querySelectorAll('textarea')];
+const fields = [...form.querySelectorAll('textarea:not(#id_ocr)')];
 const draft = 'lernatelier:{{ user.pk }}:{{ key|escapejs }}:{{ upload.number.value|escapejs }}';
 function showCoverage() {
   const missing = fields.filter(field => !field.value.trim()).map(field => field.name);
   if (!missing.length) {
     coverage.textContent = 'Alle Antworten sind getippt.';
   } else {
-    const label = input.files.length ? 'Auf dem Foto prüfen' : 'Noch tippen oder per Foto abgeben';
+    const label = input.files.length ? 'In der Datei prüfen' : 'Noch tippen oder per Datei abgeben';
     coverage.textContent = label + ' · ' + missing.join(', ');
   }
 }
@@ -62,7 +97,7 @@ try {
     remember.checked = true;
     {% if not upload.is_bound %}
     for (const field of fields) field.value = saved[field.name] || '';
-    notice.textContent = 'Textentwurf wiederhergestellt. Foto bei Bedarf erneut auswählen.';
+    notice.textContent = 'Textentwurf wiederhergestellt. Datei bei Bedarf erneut auswählen.';
     {% endif %}
   }
 } catch {
@@ -72,20 +107,12 @@ showCoverage();
 form.addEventListener('input', showCoverage);
 remember.onchange = saveDraft;
 for (const field of fields) field.oninput = () => { if (remember.checked) saveDraft(); };
-input.onchange = () => {
-  URL.revokeObjectURL(preview.src);
-  const file = input.files[0];
-  preview.hidden = !file;
-  if (file) preview.src = URL.createObjectURL(file);
-  input.setCustomValidity(file?.size > 8000000 ? 'Bitte ein kleineres Foto wählen.' : '');
-  notice.textContent = input.validationMessage;
-};
 form.onsubmit = event => {
   const unanswered = fields.find(field => !field.value.trim());
   if (!input.files.length && unanswered) {
     event.preventDefault();
     unanswered.focus();
-    notice.textContent = 'Bitte alle Aufgaben beantworten oder ein Foto ergänzen.';
+    notice.textContent = 'Bitte alle Aufgaben beantworten oder eine Datei ergänzen.';
     return;
   }
   if (!navigator.onLine) {
@@ -93,10 +120,21 @@ form.onsubmit = event => {
     notice.textContent = 'Offline. Bitte nach dem Verbinden erneut senden.';
     return;
   }
-  form.querySelector('button').disabled = true;
+  form.querySelector('[type=submit]').disabled = true;
   notice.textContent = 'Arbeit wird gesendet …';
 };
-window.addEventListener('pageshow', () => form.querySelector('button').disabled = false);
+window.addEventListener('pageshow', () => form.querySelector('[type=submit]').disabled = false);
 </script>
 {% endif %}
+</div></div></div>
+<div class="controls">
+<button id="smaller" class="quiet" aria-label="{% translate 'Verkleinern' %}">A−</button>
+<button id="larger" class="quiet" aria-label="{% translate 'Vergrössern' %}">A+</button>
+<button id="previous" class="outline" aria-label="{% translate 'Vorherige Seite' %}">‹</button>
+<span aria-live="polite" id="position"></span>
+<button id="forward" class="outline" aria-label="{% translate 'Nächste Seite' %}">›</button>
+<a href="lektion.pdf" download aria-label="{% translate 'PDF herunterladen' %}">PDF ↓</a>
+</div>
+</div>
+<script type="module" src="/assets/reader.mjs"></script>
 {% endblock %}

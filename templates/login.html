@@ -1,6 +1,14 @@
 {% extends 'base.html' %}
+{% block title %}Anmelden · Lernatelier{% endblock %}
 {% block body %}
-<small>LERNATELIER · FAMILIENZUGANG</small>
-<h1>Willkommen im Lernatelier</h1>
-<section><form method="post">{% csrf_token %}{{ form.as_p }}<button>Anmelden</button></form></section>
+<div class="login">
+<div class="landscape"><div><small>Dein Lernatelier</small><h2>Auf Papier lernen.<br>Schritt für Schritt.</h2></div><img src="/assets/alps.svg" alt=""></div>
+<section><h1>Willkommen</h1><p>Melde dich mit deinem Lern- oder Elternkonto an.</p>
+<form method="post">{% csrf_token %}
+{{ form.non_field_errors }}
+<label for="id_username">Benutzername</label>{{ form.username }}{{ form.username.errors }}
+<label for="id_password">Passwort</label>
+<div class="password">{{ form.password }}<button type="button" class="quiet" aria-pressed="false" onclick="const f=this.previousElementSibling; f.type=f.type==='password'?'text':'password'; this.textContent=f.type==='password'?'Zeigen':'Verbergen';this.setAttribute('aria-pressed',f.type==='text')">Zeigen</button></div>{{ form.password.errors }}
+<button type="submit">Anmelden &nbsp; →</button></form>
+</section></div>
 {% endblock %}

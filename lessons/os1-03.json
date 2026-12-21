@@ -1,0 +1,22 @@
+{
+  "title": "03 · Unterwegs im Wallis",
+  "subject": "Deutsch · OS1",
+  "lang": "de-CH",
+  "passage": [
+    "Übungsfahrplan für den Schulausflug am Freitag (erfundene Zeiten). Zug A fährt um 08.12 Uhr in Brig ab und kommt um 08.21 Uhr in Visp an. Zug B fährt um 08.27 Uhr in Brig ab und kommt um 08.36 Uhr in Visp an.",
+    "Ab Visp fährt der Bus um 08.35 Uhr oder um 09.05 Uhr nach Saas-Grund. Die Fahrt dauert 45 Minuten. Die Klasse muss spätestens um 09.30 Uhr in Saas-Grund sein.",
+    "Durchsage: «Wegen Bauarbeiten hält der Bus heute am Ersatzstandort vor der Post. Rechnen Sie ab dem Perron mit mindestens acht Minuten Fussweg. Die Abfahrtszeiten bleiben unverändert.»"
+  ],
+  "questions": {
+    "R1": "Welche Verbindung muss die Klasse nehmen? Begründe mit dem Fussweg und der Ankunftszeit, weshalb nur diese Verbindung passt.",
+    "W1": "Zerlege «Abfahrtszeit» in zwei Nomen. Erkläre, was das zusammengesetzte Wort im Fahrplan bedeutet.",
+    "G1": "Schreibe den ganzen Satz mit passenden Präpositionen. «Wir fahren … Freitag … 08.12 Uhr … Brig … Visp.»",
+    "S1": "Schreibe dem Busunternehmen eine kurze formelle E-Mail. Nenne Reisetag, Strecke und Abfahrtszeit. Frage, ob für 22 Personen eine Reservation nötig ist."
+  },
+  "criteria": {
+    "R1": ["Zug A und Bus um 08.35 Uhr gewählt", "14 Minuten Umsteigezeit reichen für acht Minuten Fussweg", "Ankunft um 09.20 Uhr berechnet", "Spätere Ankunft um 09.50 Uhr oder verpasster Anschluss mit Zug B erklärt"],
+    "W1": ["Abfahrt und Zeit erkannt, Fugen-s zulässig", "Zeitpunkt des Losfahrens erklärt"],
+    "G1": ["am Freitag", "um 08.12 Uhr", "von Brig nach Visp oder gleichwertige korrekte Verbindung"],
+    "S1": ["Formelle Anrede und Gruss", "Freitag und Busstrecke Visp–Saas-Grund", "Busabfahrt um 08.35 Uhr", "Höfliche Reservationsfrage für 22 Personen"]
+  }
+}

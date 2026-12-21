@@ -1,37 +1,46 @@
 {% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Versuch' %} {{ a.number }} · {{ pack.title }}{% endblock %}
 {% block body %}
-<small>{{ pack.title }} · VERSUCH {{ a.number }}</small>
-{% if current %}
-<h1>Verbesserungsblatt</h1>
-<section class="card"><div><small>RÜCKMELDUNG</small>{{ current.feedback|linebreaks }}</div></section>
-<button onclick="print()">Verbesserungsblatt drucken</button>
-{% for key,prompt,score,answer in corrections %}
-<section><small>{{ key }} · {{ score }}</small><h2>{{ prompt }}</h2>
-<b>Deine Antwort</b><p style="white-space:pre-wrap">{{ answer }}</p>
-<b>Deine Überarbeitung</b><div class="lines"></div></section>
-{% endfor %}
-<p class="screen">Schreibe deine Antworten auf Papier und gib die Überarbeitung in der Lektion ab.</p>
-{% elif a.transcript %}<h1>Bewertung offen</h1>
-{% else %}<h1>Abschrift offen</h1>{% endif %}
+<a class="back" href="/lernen/{{ a.lesson }}/">← {{ pack.title }}</a>
+<div class="heading"><h1>{% if current %}{% translate 'Rückmeldung' %}{% elif not parent %}Arbeit eingereicht{% elif a.transcript %}{% translate 'Arbeit bewerten' %}{% else %}{% translate 'Abschrift prüfen' %}{% endif %}</h1>{% if has_guide %}<a class="guide" href="/lernen/{{ a.lesson }}/parent.pdf" target="_blank" rel="noopener">{% if lang == 'en' %}Parent guide{% else %}Elternleitfaden{% endif %} · PDF (EN) ↗</a>{% endif %}<span class="badge">{% translate 'Versuch' %} {{ a.number }}</span></div>
 {% if not parent %}
-{% if not current %}<p role="status">Deine Arbeit ist eingegangen. Du findest die Rückmeldung später in dieser Lektion.</p>{% endif %}
 <script>
 try { localStorage.removeItem('lernatelier:{{ user.pk }}:{{ a.lesson|escapejs }}:{{ a.number }}'); } catch {}
 </script>
 {% endif %}
-{% if not a.transcript and a.typed %}
-<section><h2>Getippte Antworten</h2>{% for k,t in a.typed.items %}<b>{{ k }}</b>{{ t|linebreaks }}{% endfor %}</section>
+<div class="{% if a.scan %}split {% endif %}review">
+{% if a.scan %}
+<section class="screen document">
+<details open><summary>{% translate 'Antwortblatt ansehen' %}</summary>{% include "viewer.html" %}</details>
+{% if parent and a.ocr %}<details><summary>{% translate 'OCR-Original · ungeprüft' %}</summary><p dir="auto">{{ a.ocr|linebreaksbr }}</p></details>{% endif %}
+</section>
 {% endif %}
-{% if a.transcript and not current %}<section><h2>Deine Antworten</h2>{% for k,t in a.transcript.items %}<b>{{ k }}</b>{{ t|linebreaks }}{% endfor %}</section>{% endif %}
-<div class="screen">
-{% if a.scan %}<details {% if not a.transcript %}open{% endif %}><summary>Antwortblatt ansehen</summary><img src="/bild/{{ a.pk }}/" alt="Eingereichtes Antwortblatt"></details>{% endif %}
+<section class="side {% if parent and not current %}editing{% endif %}">
+{% if current %}
+<h2>{% translate 'Bewertung' %}</h2>
+<div class="scores">{% for key,score in scores.items %}<span>{{ key }} &nbsp; <b>{{ score }}</b></span>{% endfor %}</div>
+{{ current.feedback|linebreaks }}
+<div class="screen"><button onclick="print()" class="outline">{% translate 'Rückmeldung drucken' %}</button>
+{% if not parent %}<a class="action" href="/lernen/{{ a.lesson }}/#submit">Überarbeiten →</a>{% endif %}</div>
+{% elif not parent %}<h2>{% translate 'In Prüfung' %}</h2><p>Deine {% translate 'Abgabe' %} wurde gespeichert. {% translate 'Sobald' %} die {% translate 'Bewertung' %} fertig ist, findest du sie unter «{% translate 'Rückmeldungen' %}».</p><a href="/">Zu meinen {% translate 'Lektionen' %} →</a>{% endif %}
+{% if a.typed and not a.transcript %}
+<h2>{% if lang == 'en' %}Typed answers{% else %}Getippte Antworten{% endif %}</h2>
+{% for k,t in a.typed.items %}<p><b>{{ k }}</b> {{ t|linebreaksbr }}</p>{% endfor %}
+{% endif %}
+{% if a.transcript and not current %}<details><summary>{% translate 'Bestätigte Antworten' %}</summary>{% for k,t in a.transcript.items %}<p><b>{{ k }}</b> &nbsp; {{ t|linebreaksbr }}</p>{% endfor %}</details>{% endif %}
 {% if parent %}
-<section>
-{% if current %}<details {% if form.errors %}open{% endif %}><summary>Bewertung ändern und Verlauf ansehen</summary>
+<div class="screen">
+{% if current %}<details {% if form.errors %}open{% endif %}><summary>{% translate 'Bewertung ändern' %}</summary>
 {% for review in a.reviews.all %}<p>{{ review.created }} · {{ review.author }} · {{ review.feedback }} {{ review.reason }}</p>{% endfor %}{% endif %}
-{% if a.transcript %}<p>Pro erfülltem Kriterium einen Punkt vergeben. Sprachliche Hinweise getrennt festhalten.</p>{% else %}<p>Übertrage auch Fehler genau. Bei unleserlichen Stellen zuerst nachfragen.</p>{% endif %}
-<form method="post">{% csrf_token %}<input type="hidden" name="stage" value="{% if a.transcript %}mark{% else %}confirm{% endif %}">{{ form.as_div }}<button>{% if a.transcript %}Bewertung speichern{% else %}Abschrift bestätigen{% endif %}</button></form>
-{% if current %}</details>{% endif %}
-</section>{% endif %}
-<p><a href="/lernen/{{ a.lesson }}/">Zur Lektion</a></p></div>
+{% if a.transcript %}<small>{% translate 'Schritt 2 von 2' %}</small><p>{% if has_guide %}{% if lang == 'en' %}Compare each answer with the private guide, then enter the points earned.{% else %}Vergleiche jede Antwort mit dem Leitfaden und trage die Punkte ein.{% endif %}{% elif pack.points %}{% translate 'Vergib die Punkte manuell. Kein Lösungsschlüssel hinterlegt.' %}{% else %}{% translate 'Markiere jedes erfüllte Kriterium. Jedes Häkchen zählt einen Punkt.' %}{% endif %}</p>{% else %}<small>{% translate 'Schritt 1 von 2' %}</small><p>{% translate 'Vergleiche die Abschrift mit dem Blatt. Übernimm auch Schreibfehler.' %}</p>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="stage" value="{% if a.transcript %}mark{% else %}confirm{% endif %}"><div class="fields">{{ form.as_div }}</div><div class="save"><button>{% if a.transcript %}{% translate 'Bewertung speichern' %}{% else %}{% translate 'Abschrift bestätigen' %} →{% endif %}</button></div></form>
+{% if current %}</details>{% endif %}</div>
+{% endif %}
+{% for key,prompt,score,answer in corrections %}
+<section class="correction"><small>{{ key }} · {{ score }}</small><h2>{{ prompt }}</h2>
+<b>{% if lang == 'en' %}Answer{% else %}Deine Antwort{% endif %}</b><p style="white-space:pre-wrap">{{ answer }}</p>
+<b>{% if lang == 'en' %}Revision{% else %}Deine Überarbeitung{% endif %}</b><div class="lines"></div></section>
+{% endfor %}
+</section></div>
 {% endblock %}

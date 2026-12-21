@@ -1,0 +1,882 @@
+{
+  "schema_version": "lernatelier.content.draft.1",
+  "id": "U01-L03",
+  "version": "2.1.0-draft",
+  "unit_id": "U01",
+  "sequence": 3,
+  "previous_lesson_id": "U01-L02",
+  "next_lesson_id": null,
+  "title_de": "Der Schlüssel zur Aula",
+  "locale": "de-CH",
+  "target": "OS1 Niveau I",
+  "review_status": "author_draft",
+  "curriculum_mapping_status": "provisional",
+  "rights": "Original authored fictional content for the project; no textbook passages reproduced.",
+  "reading_word_count": 1062,
+  "paragraphs": [
+    {
+      "id": "U01-L03-P01",
+      "text": "Am nächsten Morgen trafen sich Noa und Leni vor dem Büro der Hauswartin. Die Ausstellung war trotz der verschwundenen Tasche gelungen: Leni hatte aus dem Gedächtnis eine neue Skizze gezeichnet. Doch Noa wollte die Suche nicht aufgeben. Die Hauswartin, Frau Imhof, öffnete ein dickes Buch, in dem die Ausgabe der Schlüssel vermerkt war. Unter dem Datum des Vortages stand: «8.23 Uhr – Aula, Frau Imhof.» Sie erklärte, dass sie den Schlüssel am Morgen persönlich abgeholt hatte. Um etwa 8.25 Uhr hatte sie einen Wagen hinter den Vorhang der Aula gestellt. Diesen Zeitpunkt erinnerte sie, weil sie unmittelbar danach einen Anruf aus dem Büro erhalten hatte."
+    },
+    {
+      "id": "U01-L03-P02",
+      "text": "Noa wollte nun wissen, ob Frau Imhof den Wagen bereits an der Bibliothek abgeholt hatte. Sie überlegte lange. Sie erinnerte sich daran, dass Tim ihr den Griff am Eingang der Aula überlassen hatte, als ein Plakat vom Tisch rutschte. Wo Tim den Wagen vorher übernommen hatte, konnte sie nicht sagen. Der Eintrag im Schlüsselbuch bestätigte zwar, wann sie den Schlüssel bekommen hatte, aber nicht, wo sich der Wagen vorher befunden hatte. Leni ergänzte ihren Plan mit einem durchgezogenen Strich von der Aulatür bis zum Vorhang. Zwischen dem Bibliothekseingang und der Aula zeichnete sie weiterhin eine gestrichelte Linie. Dieser Teil der Strecke blieb nur eine mögliche Verbindung."
+    },
+    {
+      "id": "U01-L03-P03",
+      "text": "Frau Imhof führte die beiden zur Aula. Hinter der Bühne lagen noch Kabel, zusammengeklappte Stühle und Teile der Beleuchtung. Auf dem Weg dorthin erklärte sie, dass Schülerinnen und Schüler diesen Bereich nur in Begleitung betreten durften. Noa musste deshalb vor dem Vorhang warten, während Frau Imhof den Bühnenhelfer Jonas holte. Jonas hatte am Vortag lose Gegenstände von einem Wagen auf einen Tisch geräumt, damit niemand darüber stolperte. Er erinnerte sich an eine blaue Tasche, zwei Papprollen und eine kleine Werkzeugschachtel. Die Tasche hatte er nicht geöffnet. Als die Ausstellung begann, stellte er den Tisch mit den Fundgegenständen weiter nach hinten, wo die Besucherinnen und Besucher ihn nicht sehen konnten."
+    },
+    {
+      "id": "U01-L03-P04",
+      "text": "Noa war so erleichtert, dass er am liebsten sofort hinter den Vorhang gelaufen wäre. Frau Imhof bat ihn jedoch, zunächst zu beschreiben, was ihm gehöre. Er erklärte, dass bei seiner Tasche ein Metallzahn des Reissverschlusses abgebrochen sei. In der vorderen Tasche liege eine Skizze einer Bergbahn; im Hauptfach befinde sich eine grüne Trinkflasche. Jonas holte die blaue Tasche und stellte sie vor Noa auf einen Stuhl. Der beschädigte Reissverschluss passte zu Noas Beschreibung. Mit seiner Zustimmung öffnete Frau Imhof die Tasche. Auch die Skizze und die Flasche stimmten überein. Noa konnte die Tasche nun mitnehmen. Leni setzte neben die Beschreibung der drei Merkmale einen Haken. Noa schaute zuerst auf die Skizze. Sie war an einer Ecke geknickt, aber noch gut lesbar. Er wollte sie Leni in der Pause zeigen und mit ihrer neuen Zeichnung vergleichen."
+    },
+    {
+      "id": "U01-L03-P05",
+      "text": "«Damit wissen wir jetzt alles», sagte Noa und zog die Tasche an sich. Leni blätterte im Suchprotokoll. Sie freute sich ebenfalls über den Fund, doch eine Frage war noch nicht beantwortet. Niemand hatte beobachtet, ob und wie die Tasche bereits im Werkraum auf einen Wagen gelangt war. Auch die Übergabe am Bibliothekseingang war nicht dokumentiert. Dass Jonas die Tasche von einem Wagen geräumt hatte, erklärte nur den letzten Teil ihres Weges. Wahrscheinlich war sie wegen des roten Punktes als Ausstellungsmaterial behandelt worden. Das war eine plausible Erklärung, aber keine erwiesene Tatsache. Noa verstand, dass ein gefundener Gegenstand nicht automatisch jede Lücke in einer Geschichte schliesst."
+    },
+    {
+      "id": "U01-L03-P06",
+      "text": "Bei der Besprechung in der Klasse stellte Herr Frei eine andere Frage: Was hätte man am Morgen anders machen können? Einige Kinder schlugen vor, alle persönlichen Taschen mit grossen Namenszetteln zu versehen. Andere meinten, das Regal an der Tür reiche bereits aus. Leni wies darauf hin, dass Noa die Erklärung nicht vollständig gehört hatte. Es war daher sinnvoll, die Transportbereiche deutlicher zu trennen und die Regeln vor Beginn der Arbeit auf einem Blatt festzuhalten. Frau Keller wollte ausserdem, dass jede Gruppe künftig die Ladung vor dem Abfahren überprüfte. Eine einzige Unterschrift pro Übergabe sollte zeigen, wer einen Wagen übernommen hatte. Die Klasse verglich den Aufwand dieser Massnahmen mit dem Aufwand der langen Suche. Ein Kind rechnete vor, dass jede Gruppe ungefähr eine Minute für die Kontrolle brauchen würde. Frau Keller hielt die Zahl als Schätzung fest, nicht als gemessene Dauer."
+    },
+    {
+      "id": "U01-L03-P07",
+      "text": "Noa wollte nicht, dass im Bericht nur die anderen Personen vorkamen. Er hatte selbst einen Teil zur Verwechslung beigetragen, indem er seine Tasche neben die Ausstellungskiste gestellt und die Anweisungen nicht bis zum Ende angehört hatte. Zugleich war es möglich gewesen, dass jemand persönliche Gegenstände transportierte, ohne die Ladung zu kontrollieren. Beides konnte man festhalten, ohne jemandem absichtliches Fehlverhalten zu unterstellen. Noa schrieb in seinen Entwurf: «Die Trennung der Gegenstände und die Kontrolle der Ladung waren nicht ausreichend.» Frau Keller bat ihn, die Massnahmen genauer zu beschreiben. Eine gute Erklärung sollte nicht nur sagen, was schiefgelaufen sein könnte, sondern auch zeigen, wie man die Gefahr einer Wiederholung verringern kann."
+    },
+    {
+      "id": "U01-L03-P08",
+      "text": "Am Nachmittag entstand ein neuer Suchplan für die nächste Ausstellung. Darauf standen drei Regeln: Persönliche Gegenstände gehören ins Regal. Vor jeder Fahrt prüft die Transportgruppe die Ladung. Bei jeder Übergabe notiert die empfangende Person ihren Namen und die Uhrzeit. Auf einem zweiten Blatt hielt die Gruppe fest, welche Nachteile die Regeln haben konnten. Das Kontrollieren kostete ein wenig Zeit; das Register musste erreichbar sein; und auch eine Unterschrift garantierte nicht, dass niemand einen Fehler machte. Trotzdem sollten die Regeln zunächst getestet werden. Nach der nächsten Ausstellung wollte die Klasse entscheiden, ob die Suche nach Gegenständen tatsächlich einfacher geworden war. Damit war der neue Plan ein Versuch und noch kein nachgewiesener Erfolg. Für diesen Vergleich sollten die Gruppen nicht nur die Anzahl vermisster Gegenstände zählen, sondern auch aufschreiben, wie lange sie nach einem Gegenstand suchen mussten. So liessen sich die Vor- und Nachteile später besser beurteilen."
+    },
+    {
+      "id": "U01-L03-P09",
+      "text": "Zum Schluss las Noa die erste Seite des Protokolls noch einmal. Dort stand sein Ausruf: «Jemand hat sie gestohlen!» Er liess den Satz stehen und ergänzte darunter: «Diese Behauptung war nicht belegt.» Daneben zeichnete er die endgültige Karte des Weges. Ein Teil der Karte blieb gestrichelt, obwohl die Tasche längst wieder neben seinem Stuhl stand. Er hätte die Lücke einfach schliessen können, damit die Geschichte schöner aussah. Stattdessen schrieb er: «Übergabe nicht geklärt.» Leni meinte, dass genau diese beiden Wörter den Bericht glaubwürdig machten. Noa packte sein Heft und seine Trinkflasche ein. Bevor er das Zimmer verliess, kontrollierte er, ob auch der Plakatentwurf in der Tasche lag."
+    }
+  ],
+  "teaching_notes": [
+    {
+      "title": "Vier Fälle",
+      "text": "Nominativ: Wer oder was? «Der Helfer wartet.» Akkusativ: Wen oder was? «Er trägt den Karton.» Dativ: Wem? «Er gibt dem Kind den Karton.» Genitiv: Wessen? «Der Griff des Kartons ist kaputt.» Die Fragen helfen, aber das Verb oder die Präposition kann den Fall vorgeben."
+    },
+    {
+      "title": "Ursache und Folge",
+      "text": "Eine Ursache erklärt, weshalb etwas geschieht: «Weil der Gang eng ist, warten die Kinder.» Eine Folge zeigt, was daraus entsteht: «Der Gang ist eng, deshalb warten die Kinder.» Unterscheide gesicherte Ursachen von Vermutungen."
+    },
+    {
+      "title": "Verben und Fälle",
+      "text": "Der Fall hängt oft vom Verb ab. «Die Mutter dankt dem Nachbarn.» Danken verlangt den Dativ. «Die Mutter besucht den Nachbarn.» Besuchen verlangt hier den Akkusativ. Ein Genitivattribut beschreibt eine Zugehörigkeit: «die Tasche des Kindes»."
+    },
+    {
+      "title": "das oder dass?",
+      "text": "Das kann ein Artikel oder ein Pronomen sein: «Das Buch ist neu.» Als Relativpronomen kann es oft durch welches ersetzt werden: «Das Buch, das ich lese, ist neu.» Dass ist eine Konjunktion: «Ich weiss, dass das Buch neu ist.» Vor dem dass-Nebensatz steht ein Komma."
+    }
+  ],
+  "target_vocabulary": [
+    "vermerken",
+    "gestrichelt",
+    "Übergabe",
+    "plausibel",
+    "unterstellen",
+    "verringern"
+  ],
+  "sessions": [
+    {
+      "order": 1,
+      "title_de": "Lesen und Verstehen",
+      "item_ids": [
+        "U01-L03-R01",
+        "U01-L03-R02",
+        "U01-L03-R03",
+        "U01-L03-R04",
+        "U01-L03-R05"
+      ]
+    },
+    {
+      "order": 2,
+      "title_de": "Belege und Deutung",
+      "item_ids": [
+        "U01-L03-R06",
+        "U01-L03-R07",
+        "U01-L03-R08",
+        "U01-L03-R09",
+        "U01-L03-R10"
+      ]
+    },
+    {
+      "order": 3,
+      "title_de": "Wortschatz",
+      "item_ids": [
+        "U01-L03-V01",
+        "U01-L03-V02",
+        "U01-L03-V03",
+        "U01-L03-V04",
+        "U01-L03-V05",
+        "U01-L03-V06"
+      ]
+    },
+    {
+      "order": 4,
+      "title_de": "Grammatik",
+      "item_ids": [
+        "U01-L03-G01",
+        "U01-L03-G02",
+        "U01-L03-G03",
+        "U01-L03-G04",
+        "U01-L03-G05"
+      ]
+    },
+    {
+      "order": 5,
+      "title_de": "Schreiben und Überarbeiten",
+      "item_ids": [
+        "U01-L03-W01",
+        "U01-L03-W02",
+        "U01-L03-W03"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "U01-L03-R01",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Welche Uhrzeit ist im Schlüsselbuch vermerkt? Welche weitere Uhrzeit beruht auf Frau Imhofs Erinnerung?",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [
+        "U01-L03-P01"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-R02",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Warum zeichnet Leni die Linie von der Aulatür zum Vorhang durchgezogen, die andere Linie aber gestrichelt?",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L03-P02"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-R03",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Wer räumte die Tasche auf den Tisch? Wohin wurde der Tisch später gestellt?",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L03-P03"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-R04",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Weshalb musste Noa vor dem Vorhang warten? Nenne die konkrete Gefahr und die Regel.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L03-P03"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-R05",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Welche drei Merkmale beschrieb Noa vor dem Wiedersehen mit der Tasche? Weshalb ist diese Reihenfolge wichtig?",
+      "response_type": "free_text",
+      "points": 4,
+      "source_refs": [
+        "U01-L03-P04"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 5,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-R06",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Welche zwei Teile des Transportweges bleiben ungeklärt, obwohl die Tasche gefunden wurde?",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L03-P05"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-R07",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Warum ist die Erklärung mit dem roten Punkt plausibel, aber nicht erwiesen? Nutze auch Lektion 1.",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [
+        "U01-L03-P05",
+        "U01-L01-P02"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-R08",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Nenne zwei der neuen Regeln und erkläre jeweils, welches Problem sie verhindern oder leichter klären sollen.",
+      "response_type": "free_text",
+      "points": 4,
+      "source_refs": [
+        "U01-L03-P06",
+        "U01-L03-P08"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 5,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-R09",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Warum nennt der Text den neuen Plan einen Versuch und keinen nachgewiesenen Erfolg?",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L03-P08"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-R10",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Erkläre anhand zweier konkreter Stellen, wie sich Noas Umgang mit Unsicherheit seit dem Beginn der Geschichte verändert hat.",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [
+        "U01-L03-P05",
+        "U01-L03-P09",
+        "U01-L01-P03"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 5,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-V01",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Erkläre «plausibel» und «erwiesen». Schreibe je einen Satz, der den Unterschied zeigt.",
+      "response_type": "free_text",
+      "points": 4,
+      "source_refs": [
+        "U01-L03-P05"
+      ],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-V02",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Ersetze «vermerkt» in Absatz 1 durch ein Synonym und schreibe den Teilsatz neu.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L03-P01"
+      ],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-V03",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Bilde ein Gegenteil zu «verringern» und nutze es in einem neuen Satz.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L03-P07"
+      ],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-V04",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Erkläre «Übergabe» und bilde zwei verwandte Wörter.",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [
+        "U01-L03-P02",
+        "U01-L03-P05",
+        "U01-L03-P08"
+      ],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-V05",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Schreibe einen neuen Satz mit «unterstellen», in dem klar wird, dass eine Behauptung über eine Person nicht belegt ist.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L03-P07"
+      ],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-V06",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Was bedeutet «gestrichelt»? Beschreibe einen anderen sinnvollen Einsatz einer gestrichelten Linie.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L03-P02",
+        "U01-L03-P09"
+      ],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-G01",
+      "version": "2.1.0-draft",
+      "category": "grammar",
+      "prompt_de": "Bestimme die vier Fälle in «Die Hauswartin gibt dem Schüler den Schlüssel der Aula.» Stelle zu jeder Wortgruppe eine passende Frage.",
+      "response_type": "free_text",
+      "points": 4,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.D.1",
+      "local_skill": "DE.GRAMMAR.STRUCTURE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-G02",
+      "version": "2.1.0-draft",
+      "category": "grammar",
+      "prompt_de": "Ergänze die Formen: «Jonas hilft (der Schüler). Danach trägt er (der Stuhl).» Schreibe beide Sätze und begründe die Fälle.",
+      "response_type": "free_text",
+      "points": 4,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.D.1",
+      "local_skill": "DE.GRAMMAR.STRUCTURE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-G03",
+      "version": "2.1.0-draft",
+      "category": "grammar",
+      "prompt_de": "Schreibe «Der Griff von dem Wagen ist locker» mit einem Genitivattribut.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.D.1",
+      "local_skill": "DE.GRAMMAR.STRUCTURE",
+      "recommended_answer_lines": 2,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-G04",
+      "version": "2.1.0-draft",
+      "category": "grammar",
+      "prompt_de": "Verbinde «Der Gang ist versperrt. Mara wartet.» einmal mit weil und einmal mit deshalb.",
+      "response_type": "free_text",
+      "points": 4,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.D.1",
+      "local_skill": "DE.GRAMMAR.STRUCTURE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-G05",
+      "version": "2.1.0-draft",
+      "category": "grammar",
+      "prompt_de": "Korrigiere: «Noa erklärte das die tasche wieder da war.» Begründe Komma, dass und Grossschreibung.",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.E.1",
+      "local_skill": "DE.GRAMMAR.STRUCTURE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-W01",
+      "version": "2.1.0-draft",
+      "category": "writing",
+      "prompt_de": "Plane einen Abschlussbericht mit vier Abschnitten: Fund, gesicherter Weg, offene Fragen, Verbesserungsmassnahmen. Notiere je zwei Stichwörter oder Angaben.",
+      "response_type": "free_text",
+      "points": 8,
+      "source_refs": [
+        "U01-L03-P01",
+        "U01-L03-P09",
+        "U01-L01-P02",
+        "U01-L01-P05",
+        "U01-L02-P01",
+        "U01-L02-P05",
+        "U01-L02-P09",
+        "U01-L03-P02",
+        "U01-L03-P03",
+        "U01-L03-P04",
+        "U01-L03-P05",
+        "U01-L03-P06",
+        "U01-L03-P07",
+        "U01-L03-P08"
+      ],
+      "curriculum_ref_provisional": "D.4.C.1",
+      "local_skill": "DE.WRITE.PROCESS",
+      "recommended_answer_lines": 8,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L03-W02",
+      "version": "2.1.0-draft",
+      "category": "writing",
+      "prompt_de": "Schreibe den Abschlussbericht (160–220 Wörter). Nutze Belege aus allen drei Lektionen. Erkläre mindestens zwei Massnahmen mit Ursache und Folge und benenne die verbleibende Unsicherheit ausdrücklich.",
+      "response_type": "free_text",
+      "points": 10,
+      "source_refs": [
+        "U01-L03-P01",
+        "U01-L03-P09",
+        "U01-L01-P02",
+        "U01-L01-P05",
+        "U01-L02-P01",
+        "U01-L02-P05",
+        "U01-L02-P09",
+        "U01-L03-P02",
+        "U01-L03-P03",
+        "U01-L03-P04",
+        "U01-L03-P05",
+        "U01-L03-P06",
+        "U01-L03-P07",
+        "U01-L03-P08"
+      ],
+      "curriculum_ref_provisional": "D.4.D.1",
+      "local_skill": "DE.WRITE.PROCESS",
+      "recommended_answer_lines": 27,
+      "depends_on": [
+        "U01-L03-W01"
+      ]
+    },
+    {
+      "id": "U01-L03-W03",
+      "version": "2.1.0-draft",
+      "category": "writing",
+      "prompt_de": "Überarbeite den Bericht: Markiere zwei Formulierungen, die sichere Tatsachen oder Vermutungen ausdrücken. Verbessere eine unklare Stelle und begründe deine Änderung.",
+      "response_type": "free_text",
+      "points": 4,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.4.E.1",
+      "local_skill": "DE.WRITE.PROCESS",
+      "recommended_answer_lines": 8,
+      "depends_on": [
+        "U01-L03-W02"
+      ]
+    }
+  ],
+  "total_points": 81,
+  "page_manifest": [
+    {
+      "page_id": "U01-L03-R-01",
+      "type": "reading",
+      "page_number": 1,
+      "paragraph_ids": [
+        "U01-L03-P01",
+        "U01-L03-P02",
+        "U01-L03-P03"
+      ],
+      "file": "reading.pdf",
+      "combined_page_number": 1
+    },
+    {
+      "page_id": "U01-L03-R-02",
+      "type": "reading",
+      "page_number": 2,
+      "paragraph_ids": [
+        "U01-L03-P04",
+        "U01-L03-P05",
+        "U01-L03-P06"
+      ],
+      "file": "reading.pdf",
+      "combined_page_number": 2
+    },
+    {
+      "page_id": "U01-L03-R-03",
+      "type": "reading",
+      "page_number": 3,
+      "paragraph_ids": [
+        "U01-L03-P07",
+        "U01-L03-P08",
+        "U01-L03-P09"
+      ],
+      "file": "reading.pdf",
+      "combined_page_number": 3
+    },
+    {
+      "page_id": "U01-L03-A-01",
+      "type": "reading",
+      "page_number": 1,
+      "answer_regions": [
+        {
+          "item_id": "U01-L03-R01",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.232007,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L03-R02",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.375019,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L03-R03",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.521356,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L03-R04",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.646313,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L03-R05",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.789325,
+            0.809524,
+            0.106902
+          ],
+          "lines": 5
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 4
+    },
+    {
+      "page_id": "U01-L03-A-02",
+      "type": "reading",
+      "page_number": 2,
+      "answer_regions": [
+        {
+          "item_id": "U01-L03-R06",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.232007,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L03-R07",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.375019,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L03-R08",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.539411,
+            0.809524,
+            0.106902
+          ],
+          "lines": 5
+        },
+        {
+          "item_id": "U01-L03-R09",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.707129,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 5
+    },
+    {
+      "page_id": "U01-L03-A-03",
+      "type": "reading",
+      "page_number": 3,
+      "answer_regions": [
+        {
+          "item_id": "U01-L03-R10",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.232007,
+            0.809524,
+            0.106902
+          ],
+          "lines": 5
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 6
+    },
+    {
+      "page_id": "U01-L03-A-04",
+      "type": "vocabulary",
+      "page_number": 4,
+      "answer_regions": [
+        {
+          "item_id": "U01-L03-V01",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.213952,
+            0.809524,
+            0.076019
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L03-V02",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.344848,
+            0.809524,
+            0.057015
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L03-V03",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.45674,
+            0.809524,
+            0.057015
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L03-V04",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.568631,
+            0.809524,
+            0.057015
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L03-V05",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.698577,
+            0.809524,
+            0.057015
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L03-V06",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.828522,
+            0.809524,
+            0.057015
+          ],
+          "lines": 3
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 7
+    },
+    {
+      "page_id": "U01-L03-A-05",
+      "type": "instruction",
+      "page_number": 5,
+      "answer_regions": [],
+      "file": "worksheets.pdf",
+      "combined_page_number": 8
+    },
+    {
+      "page_id": "U01-L03-A-06",
+      "type": "grammar",
+      "page_number": 6,
+      "answer_regions": [
+        {
+          "item_id": "U01-L03-G01",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.232007,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L03-G02",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.396399,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L03-G03",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.542737,
+            0.809524,
+            0.042761
+          ],
+          "lines": 2
+        },
+        {
+          "item_id": "U01-L03-G04",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.646313,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L03-G05",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.810705,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 9
+    },
+    {
+      "page_id": "U01-L03-A-07",
+      "type": "writing",
+      "page_number": 7,
+      "answer_regions": [
+        {
+          "item_id": "U01-L03-W01",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.250062,
+            0.809524,
+            0.171044
+          ],
+          "lines": 8
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 10
+    },
+    {
+      "page_id": "U01-L03-A-08",
+      "type": "writing",
+      "page_number": 8,
+      "answer_regions": [
+        {
+          "item_id": "U01-L03-W02",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.268116,
+            0.809524,
+            0.577273
+          ],
+          "lines": 27
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 11
+    },
+    {
+      "page_id": "U01-L03-A-09",
+      "type": "writing",
+      "page_number": 9,
+      "answer_regions": [
+        {
+          "item_id": "U01-L03-W03",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.250062,
+            0.809524,
+            0.171044
+          ],
+          "lines": 8
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 12
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "02 · Freundschaft und Vertrauen",
+  "subject": "Deutsch · OS1",
+  "lang": "de-CH",
+  "passage": [
+    "Nora erzählt: «Für unseren Vortrag hatte ich am Dienstag drei Bilder auf ein Plakat geklebt. Am Mittwochmorgen war eines weg. Vor der ganzen Klasse fragte ich Elif, warum sie meine Arbeit einfach ändere. Sie sagte nichts. Ich war enttäuscht. Wir hatten doch abgemacht, alles gemeinsam zu entscheiden.»",
+    "Elif erzählt: «Kurz vor dem Unterricht fiel ein Bild vom Plakat. Auf der Rückseite klebte kaum noch Leim. Ich legte das Bild in meine Mappe, damit niemand darauftrat. Als Nora mich vor allen zur Rede stellte, wurde ich rot. Ich wollte ihr das Bild in der Pause zurückgeben. Jetzt traue ich mich kaum noch, sie anzusprechen.»"
+  ],
+  "questions": {
+    "R1": "Was vermutet Nora? Was ist laut Elif passiert? Belege beide Sichtweisen mit je einer Einzelheit.",
+    "W1": "Welches Gefühl beschreibt Elifs Reaktion vor der Klasse? Begründe deine Wortwahl mit einer Textstelle.",
+    "G1": "Schreibe den Satz mit eindeutigen Pronomen neu. Vermeide die Wiederholung von «Elif» und «das Bild». «Elif fand das Bild und Elif legte das Bild in die Mappe.»",
+    "S1": "Schreibe aus Noras Sicht nach einem klärenden Gespräch einen Tagebucheintrag von fünf bis sieben Sätzen. Was hast du erfahren? Was würdest du künftig anders machen?"
+  },
+  "criteria": {
+    "R1": ["Noras Vermutung einer eigenmächtigen Änderung erkannt", "Abmachung oder fehlendes Bild als Beleg", "Elifs Schutzabsicht erkannt", "Lose Klebestelle oder Aufbewahrung in der Mappe belegt"],
+    "W1": ["Plausibles Gefühl wie Scham oder Verunsicherung", "Passender Beleg wie Erröten oder Schweigen", "Verbindung zwischen Gefühl und Beleg erklärt"],
+    "G1": ["«sie» oder korrekt ausgelassenes zweites Subjekt", "«es» verweist eindeutig auf das Bild", "Inhalt und Satzbau stimmen"],
+    "S1": ["Ich-Perspektive von Nora", "Missverständnis aufgeklärt", "Eigene Reaktion reflektiert", "Konkretes anderes Vorgehen", "Fünf bis sieben zusammenhängende Sätze"]
+  }
+}

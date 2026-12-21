@@ -1,0 +1,876 @@
+{
+  "schema_version": "lernatelier.content.draft.1",
+  "id": "U01-L02",
+  "version": "2.1.0-draft",
+  "unit_id": "U01",
+  "sequence": 2,
+  "previous_lesson_id": "U01-L01",
+  "next_lesson_id": "U01-L03",
+  "title_de": "Die Spur am Bibliothekseingang",
+  "locale": "de-CH",
+  "target": "OS1 Niveau I",
+  "review_status": "author_draft",
+  "curriculum_mapping_status": "provisional",
+  "rights": "Original authored fictional content for the project; no textbook passages reproduced.",
+  "reading_word_count": 1025,
+  "paragraphs": [
+    {
+      "id": "U01-L02-P01",
+      "text": "Mara legte ihr Blatt auf den Tisch. Neben dem Satz «Ich habe den Wagen zur Bibliothek gebracht» hatte sie eine kleine Skizze gezeichnet. Darauf sah man den Werkraum, den langen Gang und die Tür der Bibliothek. «Ich bin nur bis zum Eingang gefahren», erklärte sie. «Ich bin nie in die Bibliothek hineingegangen.» Noa betrachtete die Zeichnung. Bisher hatte er angenommen, dass Mara den Wagen zusammen mit der Ladung der Bibliothekarin übergeben hatte. Nun war diese Vorstellung nicht mehr haltbar. Mara konnte sich noch daran erinnern, dass sie vor der Tür auf jemanden gewartet hatte. Wer den Wagen anschliessend übernommen hatte, wusste sie nicht mehr sicher."
+    },
+    {
+      "id": "U01-L02-P02",
+      "text": "Leni fragte nach der Zeit. Mara hatte auf dem Weg keine Uhr gesehen. Sie wusste nur, dass sie ungefähr um 8.15 Uhr losgefahren war, weil Frau Keller kurz zuvor die Transportgruppen aufgerufen hatte. Am Bibliothekseingang hatte eine Gruppe Kinder die Durchfahrt versperrt. Mara musste warten. Dann rief eine Lehrperson sie zurück in den Werkraum, um ein fehlendes Schild zu holen. Mara stellte den Wagen an die Wand und bat die Kinder, ihn nicht zu verschieben. Ob jemand ihre Bitte gehört hatte, konnte sie nicht bestätigen. Noa notierte: «Wagen am Eingang abgestellt; genaue Uhrzeit unbekannt.» Er verzichtete darauf, eine Zahl zu erfinden. Als Leni fragte, ob das Warten fünf Minuten gedauert habe, antwortete Mara, dass sie das nicht schätzen könne. Im Gedränge sei ihr die Wartezeit bloss sehr lang vorgekommen."
+    },
+    {
+      "id": "U01-L02-P03",
+      "text": "Tim aus der Parallelklasse hatte am gleichen Morgen Material für die Aula transportiert. Als Noa ihn befragte, erinnerte er sich vor allem an ein quietschendes Rad. Ein Wagen habe beim Schieben ein Geräusch gemacht, das ihn an eine alte Schaukel erinnerte. Tim hatte den Griff festgehalten, während eine andere Person den Weg freimachte. Auf der Ladung lag eine graue Decke. Er hatte sie nicht angehoben. Am Eingang zur Aula musste er den Wagen loslassen, weil er ein Plakat auffangen wollte, das von einem Tisch rutschte. «Ich kann dir sagen, welchen Wagen ich geschoben habe», meinte Tim, «aber nicht, was darunter lag.»"
+    },
+    {
+      "id": "U01-L02-P04",
+      "text": "Im Materiallager fanden Leni und Noa zwei fast gleiche Wagen. Der erste hatte eine graue Decke und ein Rad, das bei jeder Umdrehung quietschte. Beim zweiten fehlte die Decke, doch die Räder liefen ruhig. Tim erkannte den ersten Wagen wieder. Herr Frei erklärte, dass die Decken am Morgen mehrmals gewechselt worden waren. Auch ein Geräusch konnte sich verändern, wenn ein Rad geölt wurde. Die Ähnlichkeit der Aussagen war deshalb ein Hinweis, aber kein lückenloser Beweis. Leni schrieb eine neue Frage in ihr Heft: War der Wagen, den Mara abstellte, tatsächlich derselbe, den Tim später zur Aula schob? Die beiden wollten eine weitere Quelle finden. Auf beiden Wagen befand sich ein kleines Schild mit einer Nummer. Keiner der beiden Zeugen hatte am Morgen auf dieses Schild geachtet. Eine Nummer hätte die Zuordnung deutlich erleichtert."
+    },
+    {
+      "id": "U01-L02-P05",
+      "text": "Herr Frei hatte inzwischen die Rechnung für die Fensterreparatur gefunden. Auf dem Dokument stand, dass die Arbeiten am vergangenen Donnerstag beendet worden waren. Zusätzlich zeigte er ihnen die Freigabe der Schulleitung: Raum B durfte seit Freitag wieder benutzt werden. Die Mitteilung am Anschlagbrett stammte also von einem früheren Tag und war nicht entfernt worden. Noa strich seine Vermutung über die Sperrung am Montag durch, liess sie aber lesbar. So konnte er später erklären, weshalb er seine Meinung geändert hatte. Leni übertrug die beiden Datumsangaben in das Suchprotokoll. Die alte Mitteilung war nicht unbedingt falsch gewesen. Ohne Datum und ohne Entfernung nach Ablauf hatte sie jedoch ihren Zweck verloren."
+    },
+    {
+      "id": "U01-L02-P06",
+      "text": "Am Mittag versammelte sich die Redaktion der Schülerzeitung in einem kleinen Zimmer. Ben hatte einen Entwurf mit der Überschrift «Diebstahl vor der Ausstellung» geschrieben. Salome las die ersten Zeilen und kreiste das Wort «Diebstahl» ein. «Wo steht, dass jemand die Tasche absichtlich weggenommen hat?», fragte sie. Ben zeigte auf Maras und Tims Aussagen. Salome erklärte, dass beide nur von einem Wagen gesprochen hatten. Weder Mara noch Tim hatte die blaue Tasche darunter gesehen. Eine Überschrift dürfe den Lesenden nicht etwas als Tatsache verkaufen, das im Artikel bloss als Möglichkeit beschrieben werde. Ben änderte sie in «Blaue Schultasche vermisst – Suche geht weiter»."
+    },
+    {
+      "id": "U01-L02-P07",
+      "text": "Nun ging es um die Angaben im Bericht. Ben wollte schreiben: «Um 8.25 Uhr kam der Wagen in der Bibliothek an.» Leni legte die Abschrift des Registers daneben. Darin stand lediglich, dass die Bibliothekarin um diese Zeit zwei Ausstellungskisten entgegengenommen hatte. Niemand hatte bestätigt, auf welchem Wagen sie transportiert worden waren. Die Gruppe formulierte den Satz neu und fügte eine kurze Erklärung hinzu, damit niemand die Uhrzeit falsch verstand. Anschliessend überlegten sie, welche Angaben die Leserinnen und Leser zum Suchen benötigten. Die Farbe und der ungefähre Ort waren nützlich. Den beschädigten Reissverschluss und den Inhalt der Tasche wollten sie weiterhin nicht veröffentlichen. Salome las den neuen Satz laut vor. Er klang zwar weniger eindrucksvoll, aber nun konnte die Bibliothekarin beim Lesen sofort erkennen, dass ihre Auskunft richtig wiedergegeben worden war."
+    },
+    {
+      "id": "U01-L02-P08",
+      "text": "Kurz darauf kam eine Leserin namens Aylin zur Redaktion. Sie hatte auf dem Weg zur Turnhalle gesehen, wie die Hauswartin einen Wagen in Richtung Aula schob. Auf der oberen Ablage lag nach ihrer Erinnerung ein zusammengefalteter Stoff. Die Tasche hatte sie nicht gesehen. Aylin konnte nicht sagen, ob die Decke grau oder dunkelblau war. Sie erinnerte sich jedoch daran, dass die Glocke noch nicht zur ersten Stunde geläutet hatte. Noa bat sie, ihre Beobachtung selbst aufzuschreiben. Er wollte nicht aus Versehen Wörter in ihre Aussage aufnehmen, die er bereits von Tim kannte. Aylin zeichnete ausserdem ein kleines Bild der Stelle, an der sie gestanden hatte."
+    },
+    {
+      "id": "U01-L02-P09",
+      "text": "Die Redaktion veröffentlichte den kurzen Bericht erst, nachdem Frau Keller ihn geprüft hatte. Noa war enttäuscht, dass er noch immer nicht wusste, wo seine Tasche lag. Doch die Hinweise führten nun zur Aula, nicht mehr nur zur Bibliothek. Für die nächste Untersuchung zeichnete Leni einen Plan mit drei möglichen Stationen: Werkraum, Bibliothekseingang und Aula. Zwischen den Stationen liess sie bewusst Platz für fehlende Informationen. Herr Frei sagte, dass die Hauswartin morgens einen Schlüssel für die Aula aus dem Büro hole. Jede Ausgabe werde mit Uhrzeit vermerkt. Noa wollte dieses Schlüsselregister als Nächstes ansehen. Vielleicht würde es die bisherigen Aussagen ergänzen. Eine sichere Erklärung würde aber erst entstehen, wenn mehrere Hinweise zusammenpassten."
+    }
+  ],
+  "teaching_notes": [
+    {
+      "title": "Subjekt und Prädikat",
+      "text": "Das Subjekt steht im Nominativ. Es lässt sich meist mit «Wer oder was?» erfragen. Das Prädikat enthält die Verbteile. Beispiel: «Die Gruppe hat den Plan gezeichnet.» Subjekt: die Gruppe; Prädikat: hat gezeichnet."
+    },
+    {
+      "title": "Nominativ und Akkusativ",
+      "text": "Viele Verben verlangen ein Akkusativobjekt: «Der Helfer trägt den Karton.» Wer trägt? Der Helfer. Wen oder was trägt er? Den Karton. Bei maskulinen Nomen ändert sich der Artikel der zu den, ein zu einen. Nicht jedes Verb hat ein Akkusativobjekt."
+    },
+    {
+      "title": "Adjektive im Akkusativ",
+      "text": "Bei «ein» und einem maskulinen Nomen im Akkusativ haben der Artikel und das Adjektiv die Endung -en: «Ich sehe einen alten Baum.» Vergleiche den Nominativ: «Ein alter Baum steht im Garten.»"
+    },
+    {
+      "title": "Verbklammer und Gegensatz",
+      "text": "Bei «Der Hund hat den Ball geholt» bilden hat und geholt die Verbklammer. Mit obwohl drückst du einen unerwarteten Gegensatz aus: «Obwohl es regnet, gehen wir spazieren.» Das finite Verb steht im obwohl-Satz am Ende; ein Komma trennt die Teilsätze."
+    }
+  ],
+  "target_vocabulary": [
+    "haltbar",
+    "versperren",
+    "lückenlos",
+    "Freigabe",
+    "lediglich",
+    "ergänzen"
+  ],
+  "sessions": [
+    {
+      "order": 1,
+      "title_de": "Lesen und Verstehen",
+      "item_ids": [
+        "U01-L02-R01",
+        "U01-L02-R02",
+        "U01-L02-R03",
+        "U01-L02-R04",
+        "U01-L02-R05"
+      ]
+    },
+    {
+      "order": 2,
+      "title_de": "Belege und Deutung",
+      "item_ids": [
+        "U01-L02-R06",
+        "U01-L02-R07",
+        "U01-L02-R08",
+        "U01-L02-R09",
+        "U01-L02-R10"
+      ]
+    },
+    {
+      "order": 3,
+      "title_de": "Wortschatz",
+      "item_ids": [
+        "U01-L02-V01",
+        "U01-L02-V02",
+        "U01-L02-V03",
+        "U01-L02-V04",
+        "U01-L02-V05",
+        "U01-L02-V06"
+      ]
+    },
+    {
+      "order": 4,
+      "title_de": "Grammatik",
+      "item_ids": [
+        "U01-L02-G01",
+        "U01-L02-G02",
+        "U01-L02-G03",
+        "U01-L02-G04",
+        "U01-L02-G05"
+      ]
+    },
+    {
+      "order": 5,
+      "title_de": "Schreiben und Überarbeiten",
+      "item_ids": [
+        "U01-L02-W01",
+        "U01-L02-W02",
+        "U01-L02-W03"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "U01-L02-R01",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Wie berichtigt Mara ihre frühere Aussage? Erkläre den Unterschied zwischen den beiden Ortsangaben.",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [
+        "U01-L02-P01"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-R02",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Weshalb bleibt die genaue Ankunftszeit am Bibliothekseingang unbekannt? Nenne zwei Gründe.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L02-P02"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-R03",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Was hat Tim selbst beobachtet, und welche wichtige Information fehlt ihm?",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [
+        "U01-L02-P03"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-R04",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Warum beweisen die graue Decke und das quietschende Rad nicht lückenlos, dass Mara und Tim denselben Wagen benutzten?",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [
+        "U01-L02-P03",
+        "U01-L02-P04"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 5,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-R05",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Welche zwei Unterlagen widerlegen die Vermutung über Raum B? Was steht darin?",
+      "response_type": "free_text",
+      "points": 4,
+      "source_refs": [
+        "U01-L02-P05"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-R06",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Weshalb lässt Noa seine durchgestrichene Vermutung lesbar?",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L02-P05"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-R07",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Warum beanstandet Salome das Wort «Diebstahl»? Erkläre, weshalb Ben stattdessen «vermisst» verwendet.",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [
+        "U01-L02-P06"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-R08",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Schreibe Bens Satz zur Uhrzeit 8.25 Uhr so um, dass er genau mit dem Register übereinstimmt.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L02-P07"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-R09",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Warum soll Aylin ihre Aussage selbst aufschreiben? Welche Information aus ihrer Aussage ist für die weitere Suche besonders nützlich?",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [
+        "U01-L02-P08"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-R10",
+      "version": "2.1.0-draft",
+      "category": "reading",
+      "prompt_de": "Vergleiche den Stand der Ermittlungen am Ende von Lektion 1 und Lektion 2. Nenne zwei Fortschritte und eine weiterhin offene Frage.",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [
+        "U01-L02-P01",
+        "U01-L02-P05",
+        "U01-L02-P08",
+        "U01-L02-P09",
+        "U01-L01-P09"
+      ],
+      "curriculum_ref_provisional": "D.2.C.1",
+      "local_skill": "DE.READ.EVIDENCE",
+      "recommended_answer_lines": 5,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-V01",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Erkläre «haltbar» im Zusammenhang mit Noas Vorstellung.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L02-P01"
+      ],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 2,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-V02",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Ersetze «lediglich» in Absatz 7 durch ein passendes Synonym. Schreibe den Satz neu.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L02-P07"
+      ],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-V03",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Bilde ein Gegenteil zu «lückenlos» und verwende es in einem Satz über eine andere Untersuchung.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L02-P04"
+      ],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-V04",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Erkläre «Freigabe» in Absatz 5 und bilde dazu ein verwandtes Verb.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [
+        "U01-L02-P05"
+      ],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-V05",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Bilde einen Satz mit «versperren» und einen mit «ergänzen». Die Sätze sollen unterschiedliche Situationen zeigen.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-V06",
+      "version": "2.1.0-draft",
+      "category": "vocabulary",
+      "prompt_de": "Ersetze das ungenaue Verb «machen» in «Die Redaktion machte einen Bericht» durch ein präziseres Verb. Erkläre deine Wahl.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.C.1",
+      "local_skill": "DE.VOCAB.CONTEXT",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-G01",
+      "version": "2.1.0-draft",
+      "category": "grammar",
+      "prompt_de": "Bestimme Subjekt, Prädikat und Akkusativobjekt: «Die Hauswartin schob den Wagen.» Stelle die passende Frage zum Objekt.",
+      "response_type": "free_text",
+      "points": 4,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.D.1",
+      "local_skill": "DE.GRAMMAR.STRUCTURE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-G02",
+      "version": "2.1.0-draft",
+      "category": "grammar",
+      "prompt_de": "Setze den Artikel und das Adjektiv richtig ein: «Tim hält (ein, schwer) Karton fest.» Schreibe den ganzen Satz und erkläre den Fall.",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.D.1",
+      "local_skill": "DE.GRAMMAR.STRUCTURE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-G03",
+      "version": "2.1.0-draft",
+      "category": "grammar",
+      "prompt_de": "Stelle «Mara hat den Wagen am Eingang abgestellt» zweimal um. Markiere alle Verbteile.",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.D.1",
+      "local_skill": "DE.GRAMMAR.STRUCTURE",
+      "recommended_answer_lines": 4,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-G04",
+      "version": "2.1.0-draft",
+      "category": "grammar",
+      "prompt_de": "Korrigiere: «Der Leser prüft der Bericht.» Erkläre die Änderung.",
+      "response_type": "free_text",
+      "points": 2,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.D.1",
+      "local_skill": "DE.GRAMMAR.STRUCTURE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-G05",
+      "version": "2.1.0-draft",
+      "category": "grammar",
+      "prompt_de": "Verbinde «Die Mitteilung war alt. Sie blieb am Brett hängen.» mit obwohl. Achte auf Komma und Verbposition.",
+      "response_type": "free_text",
+      "points": 3,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.5.D.1",
+      "local_skill": "DE.GRAMMAR.STRUCTURE",
+      "recommended_answer_lines": 3,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-W01",
+      "version": "2.1.0-draft",
+      "category": "writing",
+      "prompt_de": "Plane einen Zeitungsbericht: Überschrift, drei gesicherte Angaben, eine offene Frage.",
+      "response_type": "free_text",
+      "points": 5,
+      "source_refs": [
+        "U01-L02-P01",
+        "U01-L02-P05",
+        "U01-L02-P07",
+        "U01-L02-P08",
+        "U01-L02-P09",
+        "U01-L01-P01",
+        "U01-L01-P02",
+        "U01-L01-P04",
+        "U01-L01-P05",
+        "U01-L01-P09",
+        "U01-L02-P02",
+        "U01-L02-P03",
+        "U01-L02-P04",
+        "U01-L02-P06"
+      ],
+      "curriculum_ref_provisional": "D.4.C.1",
+      "local_skill": "DE.WRITE.PROCESS",
+      "recommended_answer_lines": 5,
+      "depends_on": []
+    },
+    {
+      "id": "U01-L02-W02",
+      "version": "2.1.0-draft",
+      "category": "writing",
+      "prompt_de": "Verfasse einen sachlichen Zeitungsbericht (140–180 Wörter) über die Suche. Beziehe beide Kapitel ein. Gib Aussagen mit ihrer Quelle wieder und verrate die geheimen Erkennungsmerkmale nicht.",
+      "response_type": "free_text",
+      "points": 8,
+      "source_refs": [
+        "U01-L02-P01",
+        "U01-L02-P09",
+        "U01-L01-P01",
+        "U01-L01-P02",
+        "U01-L01-P04",
+        "U01-L01-P05",
+        "U01-L01-P09",
+        "U01-L02-P02",
+        "U01-L02-P03",
+        "U01-L02-P04",
+        "U01-L02-P05",
+        "U01-L02-P06",
+        "U01-L02-P07",
+        "U01-L02-P08"
+      ],
+      "curriculum_ref_provisional": "D.4.D.1",
+      "local_skill": "DE.WRITE.PROCESS",
+      "recommended_answer_lines": 23,
+      "depends_on": [
+        "U01-L02-W01"
+      ]
+    },
+    {
+      "id": "U01-L02-W03",
+      "version": "2.1.0-draft",
+      "category": "writing",
+      "prompt_de": "Prüfe deine Überschrift und zwei Sätze. Verbessere eine ungenaue Zeitangabe oder eine unbelegte Behauptung und begründe, weshalb die neue Fassung sachlicher ist.",
+      "response_type": "free_text",
+      "points": 4,
+      "source_refs": [],
+      "curriculum_ref_provisional": "D.4.E.1",
+      "local_skill": "DE.WRITE.PROCESS",
+      "recommended_answer_lines": 8,
+      "depends_on": [
+        "U01-L02-W02"
+      ]
+    }
+  ],
+  "total_points": 72,
+  "page_manifest": [
+    {
+      "page_id": "U01-L02-R-01",
+      "type": "reading",
+      "page_number": 1,
+      "paragraph_ids": [
+        "U01-L02-P01",
+        "U01-L02-P02",
+        "U01-L02-P03"
+      ],
+      "file": "reading.pdf",
+      "combined_page_number": 1
+    },
+    {
+      "page_id": "U01-L02-R-02",
+      "type": "reading",
+      "page_number": 2,
+      "paragraph_ids": [
+        "U01-L02-P04",
+        "U01-L02-P05",
+        "U01-L02-P06"
+      ],
+      "file": "reading.pdf",
+      "combined_page_number": 2
+    },
+    {
+      "page_id": "U01-L02-R-03",
+      "type": "reading",
+      "page_number": 3,
+      "paragraph_ids": [
+        "U01-L02-P07",
+        "U01-L02-P08",
+        "U01-L02-P09"
+      ],
+      "file": "reading.pdf",
+      "combined_page_number": 3
+    },
+    {
+      "page_id": "U01-L02-A-01",
+      "type": "reading",
+      "page_number": 1,
+      "answer_regions": [
+        {
+          "item_id": "U01-L02-R01",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.232007,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L02-R02",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.396399,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L02-R03",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.521356,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L02-R04",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.685748,
+            0.809524,
+            0.106902
+          ],
+          "lines": 5
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 4
+    },
+    {
+      "page_id": "U01-L02-A-02",
+      "type": "reading",
+      "page_number": 2,
+      "answer_regions": [
+        {
+          "item_id": "U01-L02-R05",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.213952,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L02-R06",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.36029,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L02-R07",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.503302,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L02-R08",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.667694,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L02-R09",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.810705,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 5
+    },
+    {
+      "page_id": "U01-L02-A-03",
+      "type": "reading",
+      "page_number": 3,
+      "answer_regions": [
+        {
+          "item_id": "U01-L02-R10",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.232007,
+            0.809524,
+            0.106902
+          ],
+          "lines": 5
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 6
+    },
+    {
+      "page_id": "U01-L02-A-04",
+      "type": "vocabulary",
+      "page_number": 4,
+      "answer_regions": [
+        {
+          "item_id": "U01-L02-V01",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.213952,
+            0.809524,
+            0.03801
+          ],
+          "lines": 2
+        },
+        {
+          "item_id": "U01-L02-V02",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.306839,
+            0.809524,
+            0.057015
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L02-V03",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.436785,
+            0.809524,
+            0.057015
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L02-V04",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.548676,
+            0.809524,
+            0.057015
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L02-V05",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.678621,
+            0.809524,
+            0.076019
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L02-V06",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.827572,
+            0.809524,
+            0.057015
+          ],
+          "lines": 3
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 7
+    },
+    {
+      "page_id": "U01-L02-A-05",
+      "type": "instruction",
+      "page_number": 5,
+      "answer_regions": [],
+      "file": "worksheets.pdf",
+      "combined_page_number": 8
+    },
+    {
+      "page_id": "U01-L02-A-06",
+      "type": "grammar",
+      "page_number": 6,
+      "answer_regions": [
+        {
+          "item_id": "U01-L02-G01",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.232007,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L02-G02",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.396399,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L02-G03",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.521356,
+            0.809524,
+            0.085522
+          ],
+          "lines": 4
+        },
+        {
+          "item_id": "U01-L02-G04",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.667694,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        },
+        {
+          "item_id": "U01-L02-G05",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.810705,
+            0.809524,
+            0.064141
+          ],
+          "lines": 3
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 9
+    },
+    {
+      "page_id": "U01-L02-A-07",
+      "type": "writing",
+      "page_number": 7,
+      "answer_regions": [
+        {
+          "item_id": "U01-L02-W01",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.232007,
+            0.809524,
+            0.106902
+          ],
+          "lines": 5
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 10
+    },
+    {
+      "page_id": "U01-L02-A-08",
+      "type": "writing",
+      "page_number": 8,
+      "answer_regions": [
+        {
+          "item_id": "U01-L02-W02",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.268116,
+            0.809524,
+            0.491751
+          ],
+          "lines": 23
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 11
+    },
+    {
+      "page_id": "U01-L02-A-09",
+      "type": "writing",
+      "page_number": 9,
+      "answer_regions": [
+        {
+          "item_id": "U01-L02-W03",
+          "bbox_norm_top_left": [
+            0.095238,
+            0.250062,
+            0.809524,
+            0.171044
+          ],
+          "lines": 8
+        }
+      ],
+      "file": "worksheets.pdf",
+      "combined_page_number": 12
+    }
+  ]
+}
