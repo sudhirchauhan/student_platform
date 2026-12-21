@@ -30,6 +30,47 @@ class LessonTests(TestCase):
         image.name = "page.png"
         return self.client.post("/lernen/rucksack/", {"number": n, "scan": image})
 
+    def test_typed_work_and_corrections(self):
+        self.client.force_login(self.parent)
+        self.client.post("/", {"lesson": "zug"})
+        self.client.force_login(self.child)
+        path = "/lernen/zug/"
+        data = {"number": 1, "Z1": "67", "Z2": "  "}
+        self.assertContains(self.client.post(path, data), "alle Aufgaben")
+        self.assertFalse(Attempt.objects.filter(lesson="zug").exists())
+        data["Z2"] = "11"
+        url = self.client.post(path, data).url
+        self.assertNotContains(self.client.get(url), "Antwortblatt ansehen")
+        self.assertEqual(self.client.get(url.replace("arbeit", "bild")).status_code, 404)
+        self.client.force_login(self.parent)
+        self.assertContains(self.client.get(url), "Bewertung speichern")
+        self.client.post(url, {"stage": "mark", "feedback": "Prüfe die Zeit."})
+        self.client.force_login(self.child)
+        page = self.client.get(url)
+        self.assertContains(page, "Deine Überarbeitung", count=2)
+        self.assertContains(page, "Prüfe die Zeit.")
+        self.assertNotContains(page, "Stundenwechsel")
+
+    def test_mixed_work_preserves_typed_text(self):
+        self.client.force_login(self.parent)
+        self.client.post("/", {"lesson": "zug"})
+        self.client.force_login(self.child)
+        image = BytesIO()
+        Image.new("RGB", (20, 20)).save(image, "PNG")
+        image.seek(0)
+        image.name = "train.png"
+        url = self.client.post(
+            "/lernen/zug/", {"number": 1, "Z1": " 67 ", "scan": image}
+        ).url
+        self.client.force_login(self.parent)
+        self.assertNotContains(self.client.get(url), 'name="Z1"')
+        self.client.post(url, {
+            "stage": "confirm", "confirm": "on", "Z1": "changed", "Z2": "11"
+        })
+        self.assertEqual(
+            Attempt.objects.get(lesson="zug").transcript, {"Z1": " 67 ", "Z2": "11"}
+        )
+
     def test_permissions(self):
         self.assertEqual(self.client.post(self.url).status_code, 403)
         self.assertEqual(self.upload(2).status_code, 403)

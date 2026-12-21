@@ -6,12 +6,34 @@ from django import forms
 class Upload(forms.Form):
     number = forms.IntegerField(widget=forms.HiddenInput)
     scan = forms.ImageField(
+        required=False,
         label="Antwortblatt · JPEG oder PNG, bis 8 MB",
         widget=forms.FileInput(attrs={"accept": "image/jpeg,image/png"}),
     )
 
+    def __init__(self, *args, questions, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.questions = questions
+        for key, prompt in questions.items():
+            self.fields[key] = forms.CharField(
+                label=f"{key} · {prompt}", required=False, strip=False,
+                max_length=3000,
+                widget=forms.Textarea(attrs={"rows": 2, "spellcheck": "false"}),
+            )
+
+    def clean(self):
+        data = super().clean()
+        data["typed"] = {
+            k: data[k] for k in self.questions if data.get(k, "").strip()
+        }
+        if not self.errors and not data["scan"] and len(data["typed"]) < len(self.questions):
+            raise forms.ValidationError("Bitte alle Aufgaben beantworten oder ein Foto ergänzen.")
+        return data
+
     def clean_scan(self):
         f = self.cleaned_data["scan"]
+        if not f:
+            return b""
         if (
             f.size > 8_000_000
             or f.image.format not in ("JPEG", "PNG")

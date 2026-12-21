@@ -30,7 +30,7 @@ python manage.py family
 python manage.py runserver
 ```
 
-Create one guardian and one learner with the interactive family command. Visit http://127.0.0.1:8000/ as the guardian to assign the lesson. Use another browser profile for the learner. Print the two A4 pages, then upload one JPEG or PNG containing all answers. The guardian confirms a literal transcript and checks criteria. The learner can print feedback and submit a new attempt. Changes to marks require a reason.
+Create one guardian and one learner with the interactive family command. Visit http://127.0.0.1:8000/ as the guardian to assign the lesson. Use another browser profile for the learner. Print the two A4 pages, then submit one JPEG or PNG, typed answers, or both. Typed answers take precedence. The guardian transcribes any remaining answers and checks criteria. Learners can opt into browser-local text drafts on private devices. Drafts survive logout and are cleared when the learner views the submission receipt or disables saving. Photos are never stored in drafts. Sending requires a connection. The learner can print feedback and submit a new attempt. Changes to marks require a reason.
 
 Run `python manage.py test` in the same shell. In a new shell activate the environment and set the secret again. Rotating it invalidates sessions. The local SQLite database contains private images and answers. Keep it out of Git. This prototype has no automatic deletion, provider integration, offline sync or production deployment configuration. All transcription and scoring decisions are manual.
 

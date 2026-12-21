@@ -3,15 +3,28 @@
 <small>{{ pack.title }} · VERSUCH {{ a.number }}</small>
 {% if current %}
 <h1>Verbesserungsblatt</h1>
-<section>{% for key,score in scores.items %}<b>{{ key }}</b> · {{ score }} &emsp;{% endfor %}
-{{ current.feedback|linebreaks }}
-Schreibe alle Antworten nochmals auf ein Blatt und gib es über den Lernstart ab.</section>
+<section class="card"><div><small>RÜCKMELDUNG</small>{{ current.feedback|linebreaks }}</div></section>
 <button onclick="print()">Verbesserungsblatt drucken</button>
+{% for key,prompt,score,answer in corrections %}
+<section><small>{{ key }} · {{ score }}</small><h2>{{ prompt }}</h2>
+<b>Deine Antwort</b><p style="white-space:pre-wrap">{{ answer }}</p>
+<b>Deine Überarbeitung</b><div class="lines"></div></section>
+{% endfor %}
+<p class="screen">Schreibe deine Antworten auf Papier und gib die Überarbeitung in der Lektion ab.</p>
 {% elif a.transcript %}<h1>Bewertung offen</h1>
 {% else %}<h1>Abschrift offen</h1>{% endif %}
-{% if a.transcript %}<section><h2>Deine Antworten</h2>{% for k,t in a.transcript.items %}<b>{{ k }}</b>{{ t|linebreaks }}{% endfor %}</section>{% endif %}
+{% if not parent %}
+{% if not current %}<p role="status">Deine Arbeit ist eingegangen. Du findest die Rückmeldung später in dieser Lektion.</p>{% endif %}
+<script>
+try { localStorage.removeItem('lernatelier:{{ user.pk }}:{{ a.lesson|escapejs }}:{{ a.number }}'); } catch {}
+</script>
+{% endif %}
+{% if not a.transcript and a.typed %}
+<section><h2>Getippte Antworten</h2>{% for k,t in a.typed.items %}<b>{{ k }}</b>{{ t|linebreaks }}{% endfor %}</section>
+{% endif %}
+{% if a.transcript and not current %}<section><h2>Deine Antworten</h2>{% for k,t in a.transcript.items %}<b>{{ k }}</b>{{ t|linebreaks }}{% endfor %}</section>{% endif %}
 <div class="screen">
-<details {% if not a.transcript %}open{% endif %}><summary>Antwortblatt ansehen</summary><img src="/bild/{{ a.pk }}/" alt="Eingereichtes Antwortblatt"></details>
+{% if a.scan %}<details {% if not a.transcript %}open{% endif %}><summary>Antwortblatt ansehen</summary><img src="/bild/{{ a.pk }}/" alt="Eingereichtes Antwortblatt"></details>{% endif %}
 {% if parent %}
 <section>
 {% if current %}<details {% if form.errors %}open{% endif %}><summary>Bewertung ändern und Verlauf ansehen</summary>

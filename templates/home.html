@@ -11,26 +11,92 @@
 <p>{{ pack.questions|length }} Aufgaben · A4</p>
 <a class="action" href="blatt/">Zum Druckblatt</a></section>
 {% if not parent and ready %}
-<section><small>02 · FOTO</small><h2>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</h2>
-<p>Fotografiere alle Antworten auf einem Blatt. Prüfe vor dem Senden, ob alles gut lesbar ist.</p>
-<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ upload.as_p }}
-<img hidden id="preview" alt="Vorschau des Antwortblatts">
-<p role="status" id="notice"></p><button>Arbeit senden</button></form></section>
+<small>02 · ABGABE</small>
+<h2>{% if last %}Überarbeitung{% else %}Arbeit{% endif %} abgeben</h2>
+<form id="submission" method="post" enctype="multipart/form-data">
+{% csrf_token %}{{ upload.number }}{{ upload.number.errors }}{{ upload.non_field_errors }}
+<section><h2>Antwortblatt</h2>
+<p>Du kannst ein Foto hochladen, Antworten tippen oder beides kombinieren. Getippte Antworten haben Vorrang. Prüfe, ob alle übrigen Antworten auf dem Foto lesbar sind.</p>
+{{ upload.scan.as_field_group }}
+<img hidden id="preview" alt="Vorschau des Antwortblatts"></section>
+<section><small>OPTIONAL MIT FOTO</small><h2>Antworten tippen</h2>
+{% for field in upload.visible_fields %}{% if field.name != 'scan' %}{{ field.as_field_group }}{% endif %}{% endfor %}
+<label><input type="checkbox" id="remember" autocomplete="off"> Textentwurf auf diesem Gerät speichern</label>
+<p>Nur auf einem privaten Gerät verwenden. Fotos musst du erneut auswählen. Abwählen löscht den gespeicherten Text.</p>
+<p id="coverage" aria-live="polite"></p>
+<p role="status" id="notice"></p><button>Arbeit senden</button></section></form>
 <script>
-const input = document.querySelector('[name=scan]');
+const form = document.querySelector('#submission');
+const input = form.elements.scan;
 const preview = document.querySelector('#preview');
+const notice = document.querySelector('#notice');
+const remember = document.querySelector('#remember');
+const coverage = document.querySelector('#coverage');
+const fields = [...form.querySelectorAll('textarea')];
+const draft = 'lernatelier:{{ user.pk }}:{{ key|escapejs }}:{{ upload.number.value|escapejs }}';
+function showCoverage() {
+  const missing = fields.filter(field => !field.value.trim()).map(field => field.name);
+  if (!missing.length) {
+    coverage.textContent = 'Alle Antworten sind getippt.';
+  } else {
+    const label = input.files.length ? 'Auf dem Foto prüfen' : 'Noch tippen oder per Foto abgeben';
+    coverage.textContent = label + ' · ' + missing.join(', ');
+  }
+}
+function saveDraft() {
+  try {
+    if (remember.checked) {
+      localStorage.setItem(draft, JSON.stringify(Object.fromEntries(fields.map(f => [f.name, f.value]))));
+      notice.textContent = 'Text auf diesem Gerät gespeichert · ' + new Date().toLocaleTimeString();
+    } else {
+      localStorage.removeItem(draft);
+      notice.textContent = 'Kein Textentwurf gespeichert.';
+    }
+  } catch {
+    notice.textContent = 'Gerätespeicher nicht verfügbar. Änderung nicht gespeichert.';
+  }
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(draft));
+  if (saved) {
+    remember.checked = true;
+    {% if not upload.is_bound %}
+    for (const field of fields) field.value = saved[field.name] || '';
+    notice.textContent = 'Textentwurf wiederhergestellt. Foto bei Bedarf erneut auswählen.';
+    {% endif %}
+  }
+} catch {
+  notice.textContent = 'Entwurf konnte nicht geladen werden.';
+}
+showCoverage();
+form.addEventListener('input', showCoverage);
+remember.onchange = saveDraft;
+for (const field of fields) field.oninput = () => { if (remember.checked) saveDraft(); };
 input.onchange = () => {
   URL.revokeObjectURL(preview.src);
   const file = input.files[0];
   preview.hidden = !file;
   if (file) preview.src = URL.createObjectURL(file);
   input.setCustomValidity(file?.size > 8000000 ? 'Bitte ein kleineres Foto wählen.' : '');
-  document.querySelector('#notice').textContent = input.validationMessage;
+  notice.textContent = input.validationMessage;
 };
-input.form.onsubmit = () => {
-  input.form.querySelector('button').disabled = true;
-  document.querySelector('#notice').textContent = 'Arbeit wird gesendet …';
+form.onsubmit = event => {
+  const unanswered = fields.find(field => !field.value.trim());
+  if (!input.files.length && unanswered) {
+    event.preventDefault();
+    unanswered.focus();
+    notice.textContent = 'Bitte alle Aufgaben beantworten oder ein Foto ergänzen.';
+    return;
+  }
+  if (!navigator.onLine) {
+    event.preventDefault();
+    notice.textContent = 'Offline. Bitte nach dem Verbinden erneut senden.';
+    return;
+  }
+  form.querySelector('button').disabled = true;
+  notice.textContent = 'Arbeit wird gesendet …';
 };
+window.addEventListener('pageshow', () => form.querySelector('button').disabled = false);
 </script>
 {% endif %}
 {% endblock %}

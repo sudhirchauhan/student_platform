@@ -70,20 +70,28 @@ def home(request, key):
     last = history.first()
     ready = not last or last.reviews.exists()
     number = last.number + 1 if last else 1
-    upload = Upload(initial={"number": number})
+    questions = family.lessons[key]["questions"]
+    upload = Upload(questions=questions, initial={"number": number})
     if request.method == "POST":
         if parent or not ready:
             return HttpResponseForbidden()
-        upload = Upload(request.POST, request.FILES)
+        upload = Upload(request.POST, request.FILES, questions=questions)
         if upload.is_valid():
             if number != upload.cleaned_data["number"]:
                 return HttpResponse(status=409)
-            a, _ = Attempt.objects.get_or_create(
+            typed = upload.cleaned_data["typed"]
+            a, created = Attempt.objects.get_or_create(
                 family=family,
                 lesson=key,
                 number=number,
-                defaults={"scan": upload.cleaned_data["scan"]},
+                defaults={
+                    "scan": upload.cleaned_data["scan"],
+                    "typed": typed,
+                    "transcript": typed if len(typed) == len(questions) else {},
+                },
             )
+            if not created:
+                return HttpResponse(status=409)
             return redirect(detail, pk=a.pk)
     return render(
         request,
@@ -118,6 +126,8 @@ def sheet(request, key):
 @login_required
 def scan(request, pk):
     a = get_object_or_404(Attempt, pk=pk, family=household(request))
+    if not a.scan:
+        return HttpResponse(status=404)
     return HttpResponse(bytes(a.scan), content_type="image/jpeg")
 
 
@@ -137,7 +147,9 @@ def detail(request, pk):
     form = None
     if parent:
         if not a.transcript:
-            form = Transcript(data, questions=questions)
+            form = Transcript(data, questions={
+                k: prompt for k, prompt in questions.items() if k not in a.typed
+            })
         else:
             initial = {**current.marks, "feedback": current.feedback} if current else {}
             form = Marking(
@@ -151,7 +163,7 @@ def detail(request, pk):
         if form.is_valid():
             values = form.cleaned_data
             if not a.transcript:
-                a.transcript = {k: values[k] for k in questions}
+                a.transcript = {k: a.typed[k] if k in a.typed else values[k] for k in questions}
                 a.save(update_fields=["transcript"])
             else:
                 marks = {k: sorted(set(values[k])) for k in questions}
@@ -167,8 +179,12 @@ def detail(request, pk):
         if current
         else {}
     )
+    corrections = [
+        (k, prompt, scores[k], a.transcript[k])
+        for k, prompt in questions.items()
+    ] if current else []
     return render(
         request,
         "detail.html",
-        dict(a=a, pack=pack, parent=parent, current=current, form=form, scores=scores),
+        dict(a=a, pack=pack, parent=parent, current=current, form=form, corrections=corrections),
     )
